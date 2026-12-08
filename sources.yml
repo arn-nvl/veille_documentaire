@@ -26,59 +26,19 @@ sources:
     url: https://www.journaldunet.com/intelligence-artificielle/rss/
     categorie: Actualité FR
 
-  # ---------- Actualité IA en anglais ----------
-  - nom: MIT Technology Review (IA)
-    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
-    categorie: Actualité EN
+  # ---------- Newsletters IA ----------
+  - nom: Latent Space
+    url: https://latent.space
+    categorie: Newsletter
 
-  - nom: Ars Technica (IA)
-    url: https://arstechnica.com/ai/feed/
-    categorie: Actualité EN
+  - nom: TLDR AI
+    url: https://bullrich.dev
+    categorie: Newsletter
 
-  - nom: TechCrunch (IA)
-    url: https://techcrunch.com/category/artificial-intelligence/feed/
-    categorie: Actualité EN
+  - nom: The Batch (DeepLearning.AI)
+    url: https://rsshub.app
+    categorie: Newsletter
 
-  # ---------- Blogs officiels des acteurs de l'IA ----------
-  - nom: OpenAI News
-    url: https://openai.com/news/rss.xml
-    categorie: Éditeur
-
-  - nom: Google AI Blog
-    url: https://blog.google/technology/ai/rss/
-    categorie: Éditeur
-
-  - nom: Hugging Face Blog
-    url: https://huggingface.co/blog/feed.xml
-    categorie: Éditeur
-
-  # ---------- IA et développement (spécial SLAM) ----------
-  - nom: GitHub Blog (IA)
-    url: https://github.blog/ai-and-ml/feed/
-    categorie: Développement
-
-  - nom: Developpez.com (IA)
-    url: https://intelligence-artificielle.developpez.com/index/rss
-    categorie: Développement
-
-  - nom: Simon Willison
-    url: https://simonwillison.net/atom/everything/
-    categorie: Développement
-
-  # ---------- Communautés ----------
-  # Reddit désactivé : depuis les serveurs de GitHub, ses flux répondent
-  # 404 (Not Found) ou 429 (trop de requêtes) à chaque veille. Reddit
-  # n'accepte plus les robots sans compte, et contourner son blocage
-  # irait contre ses règles. Les blocs restent là pour les réactiver
-  # si Reddit rouvre ses flux (enlever le # devant chaque ligne).
-  # - nom: Reddit r/LocalLLaMA
-  #   url: https://www.reddit.com/r/LocalLLaMA/.rss
-  #   categorie: Communauté
-  #
-  # - nom: Reddit r/MachineLearning
-  #   url: https://www.reddit.com/r/MachineLearning/.rss
-  #   categorie: Communauté
-
-  - nom: Hacker News
-    url: https://news.ycombinator.com/rss
-    categorie: Communauté
+  - nom: AlphaSignal AI
+    url: https://alphasignal.ai
+    categorie: Newsletter
