@@ -26,19 +26,19 @@ sources:
     url: https://www.journaldunet.com/intelligence-artificielle/rss/
     categorie: Actualité FR
 
-  # ---------- Newsletters IA ----------
+ # ---------- Newsletters IA ----------
   - nom: Latent Space
-    url: https://latent.space
+    url: https://www.latent.space/feed
     categorie: Newsletter
 
   - nom: TLDR AI
-    url: https://bullrich.dev
-    categorie: Newsletter
-
-  - nom: The Batch (DeepLearning.AI)
-    url: https://rsshub.app
+    url: https://tldr.tech/api/rss/ai
     categorie: Newsletter
 
   - nom: AlphaSignal AI
     url: https://alphasignal.ai
+    categorie: Newsletter
+
+  - nom: The Batch (DeepLearning.AI)
+    url: https://kill-the-newsletter.com
     categorie: Newsletter
