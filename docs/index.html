@@ -93,6 +93,20 @@
             <div id="liste-tags" class="tags-filtre" aria-label="Filtrer par tag"></div>
         </section>
 
+        <!-- ========== L'ESSENTIEL DU JOUR (synthèse IA de 8h, cachée pendant une recherche) ========== -->
+        <section id="essentiel-jour" class="essentiel essentiel-jour" hidden>
+            <div class="essentiel-entete">
+                <h2 class="titre-section">L'essentiel du jour</h2>
+                <span id="essentiel-jour-periode" class="essentiel-periode"></span>
+            </div>
+            <p id="essentiel-jour-intro" class="essentiel-intro"></p>
+            <ol id="essentiel-jour-points" class="essentiel-points"></ol>
+            <p class="essentiel-avertissement">
+                Les nouvelles majeures des dernières 24 heures, résumées par une IA chaque matin à 8h.
+                Chaque point renvoie vers sa source pour vérifier.
+            </p>
+        </section>
+
         <!-- ========== L'ESSENTIEL DE LA SEMAINE (synthèse IA, cachée pendant une recherche) ========== -->
         <section id="essentiel" class="essentiel" hidden>
             <div class="essentiel-entete">

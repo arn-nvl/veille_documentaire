@@ -7,8 +7,17 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ## [Non publié]
 
+### Ajouté
+
+- **L'essentiel du jour** : chaque matin à 8h (heure de Paris), l'IA résume en 3 à 5 points sourcés les
+  nouvelles majeures des dernières 24 heures. Affiché en haut du site, au-dessus de l'essentiel de la
+  semaine (pas envoyé sur Discord). Commande `python -m veille essentiel --jour [--forcer]`.
+
 ### Modifié
 
+- La veille du matin tourne à 6h et 7h UTC (au lieu de 5h) pour que l'une des deux tombe à 8h à Paris,
+  en hiver comme en été.
+- Table `essentiels` : nouvelle colonne `periode` (`semaine` ou `jour`), ajoutée automatiquement aux bases existantes.
 - Base remise à zéro le 09/12/2026 : seuls les articles collectés depuis le 06/12/2026 à 5h UTC sont gardés.
   La collecte ignore désormais les articles publiés avant cette date (`DATE_DEPART` dans `collecte.py`),
   pour qu'ils ne reviennent pas (ni sur le site, ni sur Discord).

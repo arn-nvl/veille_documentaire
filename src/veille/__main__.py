@@ -22,7 +22,7 @@ import sys
 COMMANDES = {
     "collecte": ("collecte", "étape 1 : récupérer les articles des flux RSS"),
     "tri": ("tri", "étape 2 : filtrer par mots-clés, puis analyse par l'IA"),
-    "essentiel": ("essentiel", "l'essentiel de la semaine (--forcer : tout de suite)"),
+    "essentiel": ("essentiel", "l'essentiel de la semaine (--jour : du jour ; --forcer : tout de suite)"),
     "site": ("generer_site", "étape 3 : écrire docs/articles.json et docs/flux.xml"),
     "alertes": ("alerte_discord", "envoyer les articles 4-5★ sur Discord"),
     "favoris": ("favoris", "synchroniser les favoris (réactions ⭐ sur Discord)"),

@@ -20,7 +20,7 @@ du point de vue d'un développeur. Réalisé dans le cadre du **BTS SIO option S
 - **Stockage** : tout est enregistré dans une base SQLite.
 - **Site** : les articles sont publiés sur un site avec **recherche instantanée**, filtres (source, période, note, tag) et onglet « Favoris ». Une page **Statistiques** donne les articles par source et par catégorie (calculés à chaque génération du site).
 - **Discord** : les articles les plus importants (4 ou 5 étoiles) sont aussi envoyés sur **Discord** ; une réaction ⭐ sous une alerte en fait un favori.
-- **Synthèse** : chaque semaine, l'IA écrit **« L'essentiel de la semaine »** en 5 points sourcés.
+- **Synthèse** : chaque matin à 8h, l'IA écrit **« L'essentiel du jour »** (les nouvelles majeures des 24 dernières heures, en 3 à 5 points sourcés), et chaque semaine **« L'essentiel de la semaine »** en 5 points sourcés.
 - **Flux RSS** : la veille devient elle-même une source, à suivre dans n'importe quel lecteur RSS.
 
 ## Exemple d'alerte Discord
@@ -66,6 +66,7 @@ git restore --source=origin/data --worktree -- data/veille.db docs/articles.json
 py -m veille collecte                   # récupérer les nouveaux articles
 py -m veille tri                        # filtrer + analyser par l'IA
 py -m veille essentiel --forcer         # écrire l'essentiel de la semaine tout de suite
+py -m veille essentiel --jour --forcer  # écrire l'essentiel du jour tout de suite
 py -m veille site                       # mettre à jour docs/articles.json et docs/flux.xml
 py -m veille alertes                    # envoyer les alertes Discord
 py -m veille favoris                    # synchroniser les favoris (réactions ⭐)
@@ -80,7 +81,7 @@ Sous Linux (GitHub Actions), on remplace `py` par `python`. Les workflows n'inst
 ils donnent `PYTHONPATH=src`, ce qui revient au même sans rien télécharger d'autre que `requirements.txt`.
 La base, les réglages (`sources.yml`, `mots_cles.yml`) et le site (`docs/`) restent à la racine du dépôt.
 
-> ⚠️ GitHub Actions modifie la base deux fois par jour. Avant de travailler sur mon PC, je récupère
+> ⚠️ GitHub Actions modifie la base plusieurs fois par jour. Avant de travailler sur mon PC, je récupère
 > les dernières données (les deux commandes `git` ci-dessus). Les fichiers de données sont ignorés par git sur
 > `main` : une base modifiée sur mon PC n'est jamais envoyée par erreur.
 
@@ -132,7 +133,7 @@ flowchart LR
     H --> X
 ```
 
-Toute la chaîne est lancée **deux fois par jour** par **GitHub Actions**
+Toute la chaîne est lancée **le matin (6h et 7h UTC, pour tomber à 8h à Paris en hiver comme en été) et le soir** par **GitHub Actions**
 (`.github/workflows/veille.yml`), sans que mon ordinateur soit allumé.
 
 | Étape | Fichier | Rôle |
@@ -141,7 +142,7 @@ Toute la chaîne est lancée **deux fois par jour** par **GitHub Actions**
 | 2. Trier | `tri.py` | Filtre par mots-clés, puis l'IA écrit un résumé en français, choisit des tags, donne une note de 0 à 5 et **justifie sa note** |
 | 3. Stocker | `base.py` → `data/veille.db` | Base SQLite partagée par tous les scripts (avec migration automatique) |
 | 4. Retrouver | `generer_site.py` → `docs/` | Exporte les articles en JSON et en **flux RSS** ; le site les affiche avec recherche et filtres |
-| Synthèse | `essentiel.py` | Tous les 7 jours, « L'essentiel de la semaine » en 5 points, chacun relié à son article |
+| Synthèse | `essentiel.py` | Tous les 7 jours, « L'essentiel de la semaine » en 5 points, chacun relié à son article ; avec `--jour`, « L'essentiel du jour » chaque matin à 8h (site seulement) |
 | Bonus | `alerte_discord.py` | Envoie les articles notés 4 ou 5 sur Discord, un message par article (la synthèse, elle, est envoyée par `essentiel.py`) |
 | Favoris | `favoris.py` | Un bot Discord lit mes réactions ⭐ : l'article passe dans l'onglet « Favoris » du site et le salon #favoris |
 | Qualité | `tests.py` | Tests automatiques (sans internet ni clé d'API), lancés à chaque push et avant chaque veille |

@@ -27,6 +27,7 @@ const boutonPlus = document.getElementById("bouton-plus");
 const boutonEffacer = document.getElementById("bouton-effacer");
 const sectionUne = document.getElementById("a-la-une");
 const sectionEssentiel = document.getElementById("essentiel");
+const sectionEssentielJour = document.getElementById("essentiel-jour");
 const ongletTous = document.getElementById("onglet-tous");
 const ongletFavoris = document.getElementById("onglet-favoris");
 const listeUne = document.getElementById("liste-une");
@@ -37,6 +38,7 @@ let tousLesArticles = [];          // tous les articles du fichier JSON
 let tagActif = "";                 // tag cliqué ("" = aucun)
 let nombreAffiches = NOMBRE_PAR_PAGE;
 let essentielSemaine = null;        // synthèse de la semaine (null = aucune)
+let essentielJour = null;           // synthèse du jour (null = aucune, ou plus d'un jour)
 let afficherFavoris = false;       // true = onglet "Favoris" sélectionné
 
 
@@ -257,7 +259,8 @@ function afficher() {
     ongletTous.setAttribute("aria-pressed", !afficherFavoris);
     ongletFavoris.setAttribute("aria-pressed", afficherFavoris);
 
-    // Sections "L'essentiel de la semaine" et "À la une" : seulement quand on ne cherche rien
+    // Sections "L'essentiel du jour", "de la semaine" et "À la une" : seulement quand on ne cherche rien
+    sectionEssentielJour.hidden = filtresActifs() || essentielJour === null;
     sectionEssentiel.hidden = filtresActifs() || essentielSemaine === null;
     afficherALaUne();
 
@@ -299,18 +302,38 @@ function afficherALaUne() {
     listeUne.replaceChildren(...une.map(article => creerCarte(article, [])));
 }
 
-/** Remplit la section "L'essentiel de la semaine" (synthèse écrite par l'IA). */
-function remplirEssentiel() {
-    if (essentielSemaine === null) return;
+/**
+ * L'essentiel du jour n'est affiché que s'il a moins de 36 heures : un jour sans
+ * nouvelles (ou une panne de l'IA), on ne montre pas celui de la veille comme du jour.
+ */
+function essentielDuJourRecent(synthese) {
+    if (!synthese) return null;
+    const age = Date.now() - new Date(synthese.fin).getTime();
+    return age >= 0 && age < 36 * 60 * 60 * 1000 ? synthese : null;
+}
 
-    const options = { day: "numeric", month: "long" };
-    document.getElementById("essentiel-periode").textContent =
-        `du ${new Date(essentielSemaine.debut).toLocaleDateString("fr-FR", options)} ` +
-        `au ${new Date(essentielSemaine.fin).toLocaleDateString("fr-FR", options)}`;
-    document.getElementById("essentiel-intro").textContent = essentielSemaine.introduction;
+/** Remplit les sections "L'essentiel du jour" et "L'essentiel de la semaine". */
+function remplirEssentiels() {
+    if (essentielJour !== null) {
+        const options = { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" };
+        remplirEssentiel(essentielJour, "essentiel-jour",
+            `le ${new Date(essentielJour.fin).toLocaleString("fr-FR", options)}`);
+    }
+    if (essentielSemaine !== null) {
+        const options = { day: "numeric", month: "long" };
+        remplirEssentiel(essentielSemaine, "essentiel",
+            `du ${new Date(essentielSemaine.debut).toLocaleDateString("fr-FR", options)} ` +
+            `au ${new Date(essentielSemaine.fin).toLocaleDateString("fr-FR", options)}`);
+    }
+}
 
-    const liste = document.getElementById("essentiel-points");
-    for (const point of essentielSemaine.points) {
+/** Remplit une section "L'essentiel" (synthèse écrite par l'IA) : id = préfixe des éléments. */
+function remplirEssentiel(synthese, id, periode) {
+    document.getElementById(`${id}-periode`).textContent = periode;
+    document.getElementById(`${id}-intro`).textContent = synthese.introduction;
+
+    const liste = document.getElementById(`${id}-points`);
+    for (const point of synthese.points) {
         const element = creerElement("li", "", point.texte + " ");
         // Lien vers l'article d'origine : on peut vérifier ce que dit l'IA
         const lien = creerElement("a", "essentiel-source", `→ ${point.source}`);
@@ -395,6 +418,7 @@ async function demarrer() {
         const donnees = await reponse.json();
         tousLesArticles = donnees.articles;
         essentielSemaine = donnees.essentiel || null;
+        essentielJour = essentielDuJourRecent(donnees.essentiel_jour);
 
         // Texte de recherche préparé une seule fois par article (plus rapide)
         for (const article of tousLesArticles) {
@@ -420,7 +444,7 @@ async function demarrer() {
 
     remplirSources();
     creerBoutonsTags();
-    remplirEssentiel();
+    remplirEssentiels();
 
     // Reprend la recherche contenue dans l'adresse (ex : ?q=agent)
     const parametres = new URLSearchParams(location.search);

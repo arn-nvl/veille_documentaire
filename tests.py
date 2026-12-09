@@ -693,6 +693,97 @@ class TestEssentiel(unittest.TestCase):
         envoyer.assert_not_called()
 
 
+class TestEssentielDuJour(unittest.TestCase):
+    """L'essentiel du jour : 24 heures, une fois par jour à partir de 8h à Paris, sur le site seulement."""
+
+    def test_heure_de_paris_hiver_et_ete(self):
+        hiver = essentiel.heure_de_paris(datetime(2026, 12, 9, 7, 0, tzinfo=timezone.utc))
+        ete = essentiel.heure_de_paris(datetime(2026, 7, 1, 6, 0, tzinfo=timezone.utc))
+        self.assertEqual((hiver.hour, ete.hour), (8, 8))
+
+    def test_changement_d_heure(self):
+        # 2026 : heure d'été du dimanche 29 mars au dimanche 25 octobre, à 1h UTC
+        self.assertEqual(essentiel.heure_de_paris(datetime(2026, 3, 29, 0, 59, tzinfo=timezone.utc)).hour, 1)
+        self.assertEqual(essentiel.heure_de_paris(datetime(2026, 3, 29, 1, 0, tzinfo=timezone.utc)).hour, 3)
+        self.assertEqual(essentiel.heure_de_paris(datetime(2026, 10, 25, 0, 59, tzinfo=timezone.utc)).hour, 2)
+        self.assertEqual(essentiel.heure_de_paris(datetime(2026, 10, 25, 1, 0, tzinfo=timezone.utc)).hour, 2)
+
+    def test_une_seule_fois_par_jour_a_partir_de_8h(self):
+        connexion = base.ouvrir_base(":memory:")
+        sept_heures = datetime(2026, 12, 9, 6, 0, tzinfo=timezone.utc)   # 7h à Paris
+        huit_heures = datetime(2026, 12, 9, 7, 0, tzinfo=timezone.utc)   # 8h à Paris
+        self.assertFalse(essentiel.essentiel_du_jour_a_ecrire(connexion, sept_heures))
+        self.assertTrue(essentiel.essentiel_du_jour_a_ecrire(connexion, huit_heures))
+        connexion.execute("INSERT INTO essentiels (date_creation, debut, fin, introduction, points, periode) "
+                          "VALUES (?, ?, ?, 'Jour.', '[]', 'jour')", (huit_heures.isoformat(),) * 3)
+        # Plus tard le même jour : déjà écrit. Le lendemain à 8h : à refaire.
+        self.assertFalse(essentiel.essentiel_du_jour_a_ecrire(connexion, huit_heures + timedelta(hours=10)))
+        self.assertTrue(essentiel.essentiel_du_jour_a_ecrire(connexion, huit_heures + timedelta(days=1)))
+        connexion.close()
+
+    def test_essentiel_de_la_semaine_ne_compte_pas_comme_celui_du_jour(self):
+        connexion = base.ouvrir_base(":memory:")
+        huit_heures = datetime(2026, 12, 9, 7, 0, tzinfo=timezone.utc)
+        connexion.execute("INSERT INTO essentiels (date_creation, debut, fin, introduction, points) "
+                          "VALUES (?, ?, ?, 'Semaine.', '[]')", (huit_heures.isoformat(),) * 3)
+        self.assertTrue(essentiel.essentiel_du_jour_a_ecrire(connexion, huit_heures))
+        connexion.close()
+
+    def test_essentiel_du_jour_enregistre_sans_discord_et_exporte_a_part(self):
+        dossier = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(dossier.cleanup)
+        fichier = Path(dossier.name) / "veille.db"
+        connexion = base.ouvrir_base(fichier)
+        for numero in range(1, 4):
+            connexion.execute(
+                "INSERT INTO articles (titre, url, source, date_collecte, note) VALUES (?, ?, 'Test', ?, 4)",
+                (f"Titre {numero}", f"https://exemple.fr/{numero}", datetime.now().astimezone().isoformat()))
+        connexion.commit()
+        connexion.close()
+
+        recues = []
+
+        def ia_factice(consigne, donnees, cle, schema):
+            recues.append(consigne)
+            return {"introduction": "Journée chargée.",
+                    "points": [{"texte": f"Point {numero}", "id": numero} for numero in (1, 2, 3)]}
+
+        envoyer = mock.Mock()
+        with mock.patch.dict("os.environ", {"DISCORD_WEBHOOK_URL": "https://exemple.test"}), \
+             mock.patch("veille.essentiel.ouvrir_base", side_effect=lambda: base.ouvrir_base(fichier)), \
+             mock.patch("veille.essentiel.choisir_ia", return_value=("Gemini", ia_factice, "cle")), \
+             mock.patch("veille.essentiel.envoyer_sur_discord", envoyer), \
+             mock.patch("sys.argv", ["veille essentiel", "--jour", "--forcer"]), mock.patch("builtins.print"):
+            essentiel.main()
+
+        envoyer.assert_not_called()
+        self.assertIn("L'essentiel du jour", recues[0])
+        connexion = base.ouvrir_base(fichier)
+        self.assertEqual(generer_site.lire_essentiel(connexion, "jour")["introduction"], "Journée chargée.")
+        self.assertIsNone(generer_site.lire_essentiel(connexion))  # aucune synthèse de la semaine
+        # La synthèse de la semaine n'est pas bloquée par celle du jour
+        self.assertFalse(essentiel.derniere_synthese_recente(connexion))
+        connexion.close()
+
+    def test_ancienne_base_migree_en_semaine(self):
+        dossier = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(dossier.cleanup)
+        fichier = Path(dossier.name) / "veille.db"
+        ancienne = sqlite3.connect(fichier)
+        ancienne.execute("CREATE TABLE essentiels (id INTEGER PRIMARY KEY AUTOINCREMENT, date_creation TEXT"
+                         " NOT NULL, debut TEXT NOT NULL, fin TEXT NOT NULL, introduction TEXT NOT NULL,"
+                         " points TEXT NOT NULL)")
+        maintenant = datetime.now(timezone.utc).isoformat()
+        ancienne.execute("INSERT INTO essentiels (date_creation, debut, fin, introduction, points) "
+                         "VALUES (?, ?, ?, 'Semaine.', '[]')", (maintenant, maintenant, maintenant))
+        ancienne.commit()
+        ancienne.close()
+        with mock.patch("builtins.print"):
+            connexion = base.ouvrir_base(fichier)
+        self.assertEqual(connexion.execute("SELECT periode FROM essentiels").fetchone()[0], "semaine")
+        self.assertEqual(generer_site.lire_essentiel(connexion)["introduction"], "Semaine.")
+        connexion.close()
+
 class TestFavoris(unittest.TestCase):
     """Bonus : les réactions ⭐ de Discord deviennent des favoris."""
 
