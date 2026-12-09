@@ -1,0 +1,49 @@
+# APERÇU TEMPORAIRE (ne sera pas mergé) : collecte + tri + site sur une COPIE de la base,
+# demandé par Arnaud pour voir le rendu avant merge. Rien n'est enregistré (pas de push
+# sur data), rien n'est publié (pas de Pages), rien n'est envoyé sur Discord.
+# Le site généré est téléchargeable en « artifact » du lancement.
+name: Aperçu du site (test)
+on:
+  push:
+    branches: [apercu-tldr-site]
+permissions:
+  contents: read
+jobs:
+  apercu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - name: Copie de la base (branche data)
+        run: |
+          git fetch --depth=1 origin +refs/heads/data:refs/remotes/origin/data
+          git restore --source=origin/data --worktree -- data/veille.db docs/articles.json docs/flux.xml
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collecte (copie)
+        run: python -m veille collecte
+      - name: Tri (copie)
+        run: python -m veille tri
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      - name: Site (copie)
+        run: python -m veille site
+      - name: Articles TLDR dans la copie
+        run: |
+          python - <<'PY'
+          import sqlite3
+          c = sqlite3.connect("data/veille.db")
+          for ligne in c.execute("SELECT note, titre, url FROM articles WHERE source = 'TLDR AI' ORDER BY id DESC LIMIT 40"):
+              print(ligne)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        with:
+          name: apercu-site
+          path: docs
+          retention-days: 3
