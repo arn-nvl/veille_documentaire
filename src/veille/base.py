@@ -96,6 +96,14 @@ def ouvrir_base(fichier=FICHIER_BDD):
         )
     """)
 
+    # Éditions de newsletters déjà découpées en articles (remplie par collecte.py, voir tldr.py)
+    connexion.execute("""
+        CREATE TABLE IF NOT EXISTS editions_decoupees (
+            url            TEXT PRIMARY KEY,  -- adresse de l'édition (entrée du flux RSS)
+            date_decoupage TEXT NOT NULL
+        )
+    """)
+
     # MIGRATION : "CREATE TABLE IF NOT EXISTS" ne modifie pas une table qui
     # existe déjà. Les colonnes ajoutées après coup doivent donc être
     # ajoutées à la main dans les bases existantes, avec ALTER TABLE.

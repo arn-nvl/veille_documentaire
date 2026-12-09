@@ -34,6 +34,8 @@ sources:
   - nom: TLDR AI
     url: https://tldr.tech/api/rss/ai
     categorie: Newsletter
+    # Le flux donne une édition entière par jour : on la découpe en articles (voir tldr.py)
+    decouper: tldr
 
   - nom: AlphaSignal AI
     url: https://alphasignal.ai

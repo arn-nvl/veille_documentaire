@@ -43,6 +43,7 @@ from veille import generer_site
 from veille import ia
 from veille import reseau
 from veille import synthese
+from veille import tldr
 from veille import tri
 from veille import __main__ as point_entree
 
@@ -783,6 +784,94 @@ class TestEssentielDuJour(unittest.TestCase):
         self.assertEqual(connexion.execute("SELECT periode FROM essentiels").fetchone()[0], "semaine")
         self.assertEqual(generer_site.lire_essentiel(connexion)["introduction"], "Semaine.")
         connexion.close()
+
+class TestDecoupageTLDR(unittest.TestCase):
+    """TLDR AI : chaque édition (une entrée du flux par jour) est découpée en articles."""
+
+    PAGE = """<html><body>
+    <h1>TLDR AI 2026-12-08</h1>
+    <section><header><h3>🚀 Headlines &amp; Launches</h3></header>
+      <article><a class="font-bold" href="https://www.exemple.com/gpt?utm_source=tldrai&amp;id=7">
+        <h3>OpenAI routes some Codex users to GPT 6.3 (3 minute read)</h3></a>
+        <div class="newsletter-html">OpenAI is sending some <a href="https://x.test">Codex</a> users
+        to a <b>faster</b> model.</div></article>
+      <article><a href="https://pub.test/?utm_medium=Sponsored_Content">
+        <h3>Close your AI governance gap (Sponsor)</h3></a>
+        <div class="newsletter-html">Publicité.</div></article>
+    </section>
+    <section><header><h3>⚡️ Quick Links</h3></header>
+      <article><a href="https://github.com/exemple/outil"><h3>Outil (GitHub Repo)</h3></a>
+        <div class="newsletter-html">Un outil open source.</div></article>
+      <article><a href="javascript:alert(1)"><h3>Piège (2 minute read)</h3></a></article>
+      <article><a href="https://www.exemple.com/gpt?utm_source=autre&amp;id=7">
+        <h3>OpenAI routes some Codex users to GPT 6.3 (3 minute read)</h3></a></article>
+    </section>
+    <script>var a = "<h3>pas un titre</h3>";</script>
+    </body></html>"""
+
+    def test_articles_extraits_sans_sponsor_ni_doublon(self):
+        articles = tldr.extraire_articles(self.PAGE)
+        self.assertEqual([a["titre"] for a in articles],
+                         ["OpenAI routes some Codex users to GPT 6.3", "Outil"])
+        self.assertEqual(articles[0]["url"], "https://www.exemple.com/gpt?id=7")  # sans utm_
+        self.assertEqual(articles[0]["resume"],
+                         "OpenAI is sending some Codex users to a faster model.")
+        self.assertEqual(articles[1]["resume"], "Un outil open source.")
+
+    def test_titre_de_rubrique_pas_dans_le_resume(self):
+        articles = tldr.extraire_articles(self.PAGE)
+        self.assertNotIn("Quick Links", articles[0]["resume"])
+
+    def test_page_sans_article(self):
+        self.assertEqual(tldr.extraire_articles("<html><p>Erreur 404</p></html>"), [])
+
+    def collecter(self, connexion, page):
+        source = {"nom": "TLDR AI", "url": "https://tldr.test/rss", "decouper": "tldr"}
+        date = datetime.now(timezone.utc).isoformat()
+        flux = mock.Mock(entries=[{"link": "https://tldr.test/ai/2026-12-08", "title": "Sujets du jour",
+                                   "published": date}])
+        with mock.patch("veille.collecte.telecharger_flux", return_value=(b"", {"ETag": '"v1"'})), \
+             mock.patch("feedparser.parse", return_value=flux), \
+             mock.patch("veille.collecte.date_de_publication", return_value=date), \
+             mock.patch("veille.collecte.telecharger_page", return_value=page) as telecharger, \
+             mock.patch("veille.collecte.time.sleep"):
+            nouveaux = collecte.collecter_source(connexion, source)
+        return nouveaux, telecharger
+
+    def test_edition_decoupee_une_seule_fois_et_ancienne_ligne_remplacee(self):
+        connexion = base.ouvrir_base(":memory:")
+        # Avant le découpage, l'édition entière était enregistrée comme un article
+        connexion.execute("INSERT INTO articles (titre, url, source, date_collecte) VALUES "
+                          "('Sujets du jour', 'https://tldr.test/ai/2026-12-08', 'TLDR AI', ?)",
+                          (datetime.now(timezone.utc).isoformat(),))
+        nouveaux, _ = self.collecter(connexion, self.PAGE)
+        self.assertEqual(nouveaux, 2)
+        urls = sorted(ligne[0] for ligne in connexion.execute("SELECT url FROM articles"))
+        self.assertEqual(urls, ["https://github.com/exemple/outil", "https://www.exemple.com/gpt?id=7"])
+        resume = connexion.execute("SELECT description FROM articles WHERE url LIKE '%gpt%'").fetchone()[0]
+        self.assertIn("faster model", resume)
+        # 2e lancement : l'édition n'est pas retéléchargée
+        nouveaux, telecharger = self.collecter(connexion, self.PAGE)
+        self.assertEqual(nouveaux, 0)
+        telecharger.assert_not_called()
+        connexion.close()
+
+    def test_edition_illisible_reessayee_au_prochain_lancement(self):
+        connexion = base.ouvrir_base(":memory:")
+        with mock.patch("builtins.print"):
+            self.assertEqual(self.collecter(connexion, None)[0], 0)          # site injoignable
+            self.assertEqual(self.collecter(connexion, "<p>rien</p>")[0], 0)  # page sans article
+        # Étiquettes oubliées : le flux sera relu en entier au prochain lancement
+        self.assertEqual(collecte.lire_cache(connexion, "https://tldr.test/rss"), (None, None))
+        self.assertEqual(self.collecter(connexion, self.PAGE)[0], 2)
+        connexion.close()
+
+    def test_tldr_decoupe_dans_sources_yml(self):
+        tldr_ai = [s for s in collecte.charger_sources() if s["nom"] == "TLDR AI"]
+        self.assertEqual(tldr_ai[0].get("decouper"), "tldr")
+        for source in collecte.charger_sources():
+            if "decouper" in source:
+                self.assertIn(source["decouper"], collecte.DECOUPAGES)
 
 class TestFavoris(unittest.TestCase):
     """Bonus : les réactions ⭐ de Discord deviennent des favoris."""
