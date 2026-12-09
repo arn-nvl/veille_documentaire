@@ -16,6 +16,15 @@ La synthèse est :
 Pour le lancer :  py -m veille essentiel           -> seulement si la dernière
                                                     synthèse a plus de 7 jours
                   py -m veille essentiel --forcer  -> tout de suite (pour la démo)
+
+L'ESSENTIEL DU JOUR (option --jour) : même principe sur les
+24 dernières heures, une fois par jour à partir de 8h (heure
+de Paris). Il est affiché sur le site, pas envoyé sur Discord
+(les alertes 4-5 étoiles y sont déjà, un par article).
+
+                  py -m veille essentiel --jour           -> si on a passé 8h à Paris et
+                                                             qu'il n'est pas encore écrit
+                  py -m veille essentiel --jour --forcer  -> tout de suite
 =============================================================
 """
 
@@ -44,6 +53,12 @@ MAX_ARTICLES = 25
 # Nombre de points dans la synthèse
 NOMBRE_POINTS = 5
 
+# L'essentiel du jour : les 24 dernières heures, écrit une fois par jour à partir de 8h à Paris.
+# Il y a moins d'articles en un jour : 3 suffisent (de 3 à 5 points).
+JOURS_JOUR = 1
+HEURE_JOUR = 8
+MINIMUM_ARTICLES_JOUR = 3
+
 # Longueur maximum du texte de la carte Discord (Discord accepte 4096 caractères)
 LONGUEUR_MAX_DISCORD = 4000
 
@@ -71,9 +86,10 @@ SCHEMA_ESSENTIEL = {
 # ---------- Fonctions ----------
 
 def derniere_synthese_recente(connexion):
-    """Renvoie True si la dernière synthèse a été écrite il y a moins de JOURS jours."""
+    """Renvoie True si la dernière synthèse de la semaine a moins de JOURS jours."""
     derniere = connexion.execute(
-        "SELECT date_creation FROM essentiels ORDER BY date_creation DESC LIMIT 1"
+        "SELECT date_creation FROM essentiels WHERE periode = 'semaine' "
+        "ORDER BY date_creation DESC LIMIT 1"
     ).fetchone()
     if derniere is None:
         return False
@@ -81,6 +97,47 @@ def derniere_synthese_recente(connexion):
     # exactement à la même minute d'une semaine à l'autre
     limite = datetime.now(timezone.utc) - timedelta(days=JOURS) + timedelta(hours=2)
     return datetime.fromisoformat(derniere["date_creation"]) > limite
+
+
+def dernier_dimanche(annee, mois):
+    """Renvoie le jour (1 à 31) du dernier dimanche du mois (mars ou octobre)."""
+    trente_et_un = datetime(annee, mois, 31)
+    # weekday() : lundi = 0 ... dimanche = 6
+    return 31 - (trente_et_un.weekday() + 1) % 7
+
+
+def heure_de_paris(maintenant):
+    """
+    Convertit une date UTC en heure de Paris (UTC+1 en hiver, UTC+2 en été).
+    Calcul à la main plutôt qu'avec zoneinfo : sous Windows, zoneinfo a besoin
+    d'une bibliothèque de plus (tzdata). Règle européenne : l'heure d'été va du
+    dernier dimanche de mars au dernier dimanche d'octobre, à 1h UTC.
+    """
+    maintenant = maintenant.astimezone(timezone.utc)
+    annee = maintenant.year
+    debut_ete = datetime(annee, 3, dernier_dimanche(annee, 3), 1, tzinfo=timezone.utc)
+    fin_ete = datetime(annee, 10, dernier_dimanche(annee, 10), 1, tzinfo=timezone.utc)
+    decalage = 2 if debut_ete <= maintenant < fin_ete else 1
+    return maintenant.astimezone(timezone(timedelta(hours=decalage)))
+
+
+def essentiel_du_jour_a_ecrire(connexion, maintenant):
+    """
+    Renvoie True s'il est au moins HEURE_JOUR heures à Paris et que l'essentiel
+    du jour n'a pas encore été écrit aujourd'hui (date de Paris).
+    La veille du matin est lancée deux fois (6h et 7h UTC) : l'une des deux
+    tombe à 8h à Paris, en hiver comme en été ; l'autre ne fait rien.
+    """
+    a_paris = heure_de_paris(maintenant)
+    if a_paris.hour < HEURE_JOUR:
+        return False
+    dernier = connexion.execute(
+        "SELECT date_creation FROM essentiels WHERE periode = 'jour' "
+        "ORDER BY date_creation DESC LIMIT 1"
+    ).fetchone()
+    if dernier is None:
+        return True
+    return heure_de_paris(datetime.fromisoformat(dernier["date_creation"])).date() != a_paris.date()
 
 
 def lire_articles(connexion, debut):
@@ -96,18 +153,26 @@ def lire_articles(connexion, debut):
     ).fetchall()
 
 
-def construire_consigne():
+def construire_consigne(du_jour=False):
     """
-    Écrit la consigne envoyée à l'IA.
+    Écrit la consigne envoyée à l'IA (synthèse de la semaine, ou du jour).
     Elle ne contient AUCUN texte venu d'un article (voir lister_articles).
     """
+    if du_jour:
+        periode = "des dernières 24 heures"
+        titre, tendance = "L'essentiel du jour", "l'actualité marquante du jour"
+        nombre = f"de 3 à {NOMBRE_POINTS} objets (seulement les vraies nouvelles majeures)"
+    else:
+        periode = f"des {JOURS} derniers jours"
+        titre, tendance = "L'essentiel de la semaine", "la grande tendance de la semaine"
+        nombre = f"exactement {NOMBRE_POINTS} objets"
     return f"""Tu aides un étudiant en BTS SIO option SLAM (développement d'applications)
 à faire sa veille technologique sur l'intelligence artificielle.
 
-Tu reçois les articles les plus importants des {JOURS} derniers jours, chacun avec son numéro entre crochets.
-Écris « L'essentiel de la semaine » et réponds UNIQUEMENT avec un objet JSON contenant :
-- "introduction" : une ou deux phrases en français sur la grande tendance de la semaine ;
-- "points" : exactement {NOMBRE_POINTS} objets, du plus important au moins important, avec :
+Tu reçois les articles les plus importants {periode}, chacun avec son numéro entre crochets.
+Écris « {titre} » et réponds UNIQUEMENT avec un objet JSON contenant :
+- "introduction" : une ou deux phrases en français sur {tendance} ;
+- "points" : {nombre}, du plus important au moins important, avec :
     "texte" : une ou deux phrases en français qui expliquent le sujet et pourquoi il compte pour un développeur ;
     "id" : le numéro de l'article qui parle de ce sujet.
 Si plusieurs articles parlent du même sujet, fais-en un seul point.
@@ -228,7 +293,8 @@ def renvoyer_synthese_en_attente(connexion, url_webhook):
     limite = (datetime.now(timezone.utc) - timedelta(days=JOURS)).isoformat()
     ligne = connexion.execute(
         "SELECT id, debut, fin, introduction, points FROM essentiels "
-        "WHERE envoyee_discord = 0 AND date_creation >= ? ORDER BY date_creation DESC LIMIT 1",
+        "WHERE envoyee_discord = 0 AND periode = 'semaine' AND date_creation >= ? "
+        "ORDER BY date_creation DESC LIMIT 1",
         (limite,),
     ).fetchone()
     if ligne is None:
@@ -243,6 +309,9 @@ def renvoyer_synthese_en_attente(connexion, url_webhook):
 
 def main():
     forcer = "--forcer" in sys.argv
+    if "--jour" in sys.argv:
+        ecrire_essentiel_du_jour(forcer)
+        return
     connexion = ouvrir_base()
     url_webhook = os.environ.get("DISCORD_WEBHOOK_URL")
     if url_webhook:
@@ -306,3 +375,65 @@ def main():
     if url_webhook:
         envoyer_synthese(connexion, url_webhook, curseur.lastrowid, essentiel, debut, fin)
     connexion.close()
+
+
+def ecrire_essentiel_du_jour(forcer=False):
+    """
+    L'essentiel du jour : les nouvelles majeures des 24 dernières heures, en 3 à 5 points.
+    Enregistré dans la même table (periode = 'jour') et affiché sur le site seulement.
+    """
+    connexion = ouvrir_base()
+    fin = datetime.now(timezone.utc)
+    if not forcer and not essentiel_du_jour_a_ecrire(connexion, fin):
+        print(f"L'essentiel du jour est déjà écrit, ou il n'est pas encore {HEURE_JOUR}h à Paris.")
+        connexion.close()
+        return
+
+    nom_ia, appeler_ia, cle = choisir_ia()
+    if appeler_ia is None:
+        print("Aucune clé d'API trouvée : essentiel du jour ignoré.")
+        connexion.close()
+        return
+
+    debut = fin - timedelta(days=JOURS_JOUR)
+    articles = lire_articles(connexion, debut)
+    if len(articles) < MINIMUM_ARTICLES_JOUR:
+        print(f"Seulement {len(articles)} article(s) noté(s) {NOTE_MINIMALE}+ en 24 h : "
+              "pas d'essentiel du jour.")
+        connexion.close()
+        return
+
+    print(f"Essentiel du jour : {len(articles)} articles avec {nom_ia}...")
+    try:
+        resultat = appeler_ia(construire_consigne(du_jour=True), lister_articles(articles), cle,
+                              SCHEMA_ESSENTIEL)
+    except urllib.error.HTTPError as erreur:
+        print(f"Erreur de l'API ({erreur.code}) : essentiel du jour reporté au prochain lancement.")
+        connexion.close()
+        return
+    except (*ERREURS_RESEAU, KeyError, IndexError, TypeError, ValueError) as erreur:
+        print(f"Erreur : {erreur}. Essentiel du jour reporté au prochain lancement.")
+        connexion.close()
+        return
+
+    essentiel = valider_essentiel(resultat, {article["id"]: article for article in articles})
+    if essentiel is None:
+        print("Réponse de l'IA invalide : essentiel du jour reporté au prochain lancement.")
+        connexion.close()
+        return
+
+    # envoyee_discord = 1 : l'essentiel du jour ne part pas sur Discord
+    connexion.execute(
+        """
+        INSERT INTO essentiels (date_creation, debut, fin, introduction, points, envoyee_discord, periode)
+        VALUES (?, ?, ?, ?, ?, 1, 'jour')
+        """,
+        (fin.isoformat(), debut.isoformat(), fin.isoformat(), essentiel["introduction"],
+         json.dumps(essentiel["points"], ensure_ascii=False)),
+    )
+    connexion.commit()
+    connexion.close()
+
+    print(f"\n{essentiel['introduction']}\n")
+    for numero, point in enumerate(essentiel["points"], start=1):
+        print(f"  {numero}. {point['texte']}\n     -> {point['source']}")

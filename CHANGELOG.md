@@ -5,6 +5,20 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 [versionnage sémantique](https://semver.org/lang/fr/). Le texte de chaque release GitHub reprend la
 section de sa version (voir `.github/workflows/release.yml`).
 
+## [Non publié]
+
+### Ajouté
+
+- **L'essentiel du jour** : chaque matin à 8h (heure de Paris), l'IA résume en 3 à 5 points sourcés les
+  nouvelles majeures des dernières 24 heures. Affiché en haut du site, au-dessus de l'essentiel de la
+  semaine (pas envoyé sur Discord). Commande `python -m veille essentiel --jour [--forcer]`.
+
+### Modifié
+
+- La veille du matin tourne à 6h et 7h UTC (au lieu de 5h) pour que l'une des deux tombe à 8h à Paris,
+  en hiver comme en été.
+- Table `essentiels` : nouvelle colonne `periode` (`semaine` ou `jour`), ajoutée automatiquement aux bases existantes.
+
 ## [1.0.0] - 2026-12-05
 
 Première version publiée : la veille tourne seule deux fois par jour depuis octobre 2026.

@@ -186,3 +186,16 @@ test("le JavaScript du site n'insère jamais de HTML (innerHTML, outerHTML, docu
         assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/, fichier);
     }
 });
+
+test("l'essentiel du jour s'affiche s'il a moins de 36 heures", () => {
+    const app = chargerApp();
+    const synthese = { fin: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString() };
+    assert.equal(app.essentielDuJourRecent(synthese), synthese);
+});
+
+test("l'essentiel d'avant-hier n'est pas affiché comme celui du jour", () => {
+    const app = chargerApp();
+    assert.equal(app.essentielDuJourRecent({ fin: new Date(Date.now() - 40 * 60 * 60 * 1000).toISOString() }), null);
+    assert.equal(app.essentielDuJourRecent(null), null);
+    assert.equal(app.essentielDuJourRecent(undefined), null);
+});

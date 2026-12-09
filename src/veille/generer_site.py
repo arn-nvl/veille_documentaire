@@ -142,11 +142,12 @@ def calculer_repartition(articles, sources):
     }
 
 
-def lire_essentiel(connexion):
-    """Renvoie la dernière synthèse "L'essentiel de la semaine", ou None."""
+def lire_essentiel(connexion, periode="semaine"):
+    """Renvoie la dernière synthèse de la période ('semaine' ou 'jour'), ou None."""
     ligne = connexion.execute(
-        "SELECT debut, fin, introduction, points FROM essentiels "
-        "ORDER BY date_creation DESC LIMIT 1"
+        "SELECT debut, fin, introduction, points FROM essentiels WHERE periode = ? "
+        "ORDER BY date_creation DESC LIMIT 1",
+        (periode,),
     ).fetchone()
     if ligne is None:
         return None
@@ -221,6 +222,7 @@ def main():
     articles = lire_articles(connexion)
     statistiques = lire_statistiques(connexion)
     essentiel = lire_essentiel(connexion)
+    essentiel_jour = lire_essentiel(connexion, "jour")
     connexion.close()
     sources = charger_sources()
 
@@ -230,6 +232,7 @@ def main():
         "nombre_sources": nombre_sources_actives(sources),
         "repartition": calculer_repartition(articles, sources),
         "essentiel": essentiel,
+        "essentiel_jour": essentiel_jour,
         "articles": articles,
     }
 
