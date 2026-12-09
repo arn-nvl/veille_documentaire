@@ -81,6 +81,16 @@ class TestAge(unittest.TestCase):
     def test_date_inconnue_gardee(self):
         self.assertFalse(collecte.est_trop_ancien(None))
 
+    def test_article_publie_avant_la_date_de_depart_ignore(self):
+        # Base remise à zéro : un article d'avant le départ, encore dans un flux, ne revient pas
+        avant = collecte.DATE_DEPART - timedelta(minutes=1)
+        apres = collecte.DATE_DEPART + timedelta(minutes=1)
+        maintenant = collecte.DATE_DEPART + timedelta(days=3)
+        with mock.patch("veille.collecte.datetime", wraps=datetime) as faux:
+            faux.now.return_value = maintenant
+            self.assertTrue(collecte.est_trop_ancien(avant.isoformat()))
+            self.assertFalse(collecte.est_trop_ancien(apres.isoformat()))
+
     def test_date_impossible_ne_plante_pas(self):
         # Avant : ValueError, et toute la collecte s'arrêtait sur cet article
         for date in ((0, 1, 1, 0, 0, 0), (2026, 11, 30, 23, 59, 60), (2026, 2, 30, 0, 0, 0)):
