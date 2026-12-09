@@ -5,6 +5,14 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 [versionnage sémantique](https://semver.org/lang/fr/). Le texte de chaque release GitHub reprend la
 section de sa version (voir `.github/workflows/release.yml`).
 
+## [Non publié]
+
+### Modifié
+
+- Base remise à zéro le 09/12/2026 : seuls les articles collectés depuis le 06/12/2026 à 5h UTC sont gardés.
+  La collecte ignore désormais les articles publiés avant cette date (`DATE_DEPART` dans `collecte.py`),
+  pour qu'ils ne reviennent pas (ni sur le site, ni sur Discord).
+
 ## [1.0.0] - 2026-12-05
 
 Première version publiée : la veille tourne seule deux fois par jour depuis octobre 2026.
