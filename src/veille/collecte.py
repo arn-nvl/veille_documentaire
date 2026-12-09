@@ -41,6 +41,12 @@ FICHIER_SOURCES = RACINE / "sources.yml"
 # toutes leurs archives : plus de 2000 vieux articles !
 AGE_MAX_JOURS = 30
 
+# La base a été remise à zéro le 09/12/2026 : on n'a gardé que les articles collectés
+# depuis le 06/12/2026 à 5h UTC. Les articles publiés avant cette date sont ignorés :
+# sinon, ceux encore présents dans les flux (moins de 30 jours) seraient recollectés,
+# analysés à nouveau par l'IA et renvoyés sur Discord comme des nouveautés.
+DATE_DEPART = datetime(2026, 12, 6, 5, 0, tzinfo=timezone.utc)
+
 # Pause (en secondes) entre deux sources, pour ne pas être bloqué
 # par les sites qui limitent les requêtes trop rapides (Reddit)
 PAUSE_ENTRE_SOURCES = 1
@@ -102,12 +108,12 @@ def date_de_publication(entree):
 
 
 def est_trop_ancien(date_texte):
-    """Renvoie True si l'article a été publié il y a plus de AGE_MAX_JOURS."""
+    """Renvoie True si l'article a été publié il y a plus de AGE_MAX_JOURS, ou avant DATE_DEPART."""
     if date_texte is None:
         return False  # date inconnue : on garde l'article par prudence
     date = datetime.fromisoformat(date_texte)
     limite = datetime.now(timezone.utc) - timedelta(days=AGE_MAX_JOURS)
-    return date < limite
+    return date < max(limite, DATE_DEPART)
 
 
 def est_lien_web(url):

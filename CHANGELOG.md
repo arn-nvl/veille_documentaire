@@ -18,6 +18,9 @@ section de sa version (voir `.github/workflows/release.yml`).
 - La veille du matin tourne à 6h et 7h UTC (au lieu de 5h) pour que l'une des deux tombe à 8h à Paris,
   en hiver comme en été.
 - Table `essentiels` : nouvelle colonne `periode` (`semaine` ou `jour`), ajoutée automatiquement aux bases existantes.
+- Base remise à zéro le 09/12/2026 : seuls les articles collectés depuis le 06/12/2026 à 5h UTC sont gardés.
+  La collecte ignore désormais les articles publiés avant cette date (`DATE_DEPART` dans `collecte.py`),
+  pour qu'ils ne reviennent pas (ni sur le site, ni sur Discord).
 
 ## [1.0.0] - 2026-12-05
 
