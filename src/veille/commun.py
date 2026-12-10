@@ -17,11 +17,11 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parents[2]
 
 # Adresse du site, ajoutée dans les messages Discord et dans le flux RSS
-URL_SITE = "https://mohamed-ali-akir.github.io/veille-ia/"
+URL_SITE = "https://arn-nvl.github.io/veille_documentaire/"
 
 # "Carte d'identité" envoyée aux sites. Certains sites, comme Reddit ou Discord,
 # refusent les programmes qui ne se présentent pas.
-USER_AGENT = "VeilleIA/1.0 (projet etudiant BTS SIO)"
+USER_AGENT = "VeilleIA/1.0 (+https://github.com/arn-nvl/veille_documentaire)"
 
 
 def etoiles(note):

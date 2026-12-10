@@ -166,8 +166,7 @@ def construire_consigne(du_jour=False):
         periode = f"des {JOURS} derniers jours"
         titre, tendance = "L'essentiel de la semaine", "la grande tendance de la semaine"
         nombre = f"exactement {NOMBRE_POINTS} objets"
-    return f"""Tu aides un étudiant en BTS SIO option SLAM (développement d'applications)
-à faire sa veille technologique sur l'intelligence artificielle.
+    return f"""Tu aides un développeur à faire sa veille sur l'intelligence artificielle.
 
 Tu reçois les articles les plus importants {periode}, chacun avec son numéro entre crochets.
 Écris « {titre} » et réponds UNIQUEMENT avec un objet JSON contenant :
