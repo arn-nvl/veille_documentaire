@@ -58,7 +58,7 @@ MAX_ACTIONS_FAVORIS = 20
 COPIE_SANS_IDENTIFIANT = "inconnu"
 
 # Discord impose ce format de "User-Agent" pour les bots
-USER_AGENT_BOT = "DiscordBot (https://github.com/mohamed-ali-akir/veille-ia, 1.0)"
+USER_AGENT_BOT = "DiscordBot (https://github.com/arn-nvl/veille_documentaire, 1.0)"
 
 
 # ---------- Fonctions ----------

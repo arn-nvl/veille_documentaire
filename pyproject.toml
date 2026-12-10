@@ -27,8 +27,8 @@ dependencies = [
 ]
 
 [project.urls]
-Site = "https://mohamed-ali-akir.github.io/veille-ia/"
-Source = "https://github.com/mohamed-ali-akir/veille-ia"
+Site = "https://arn-nvl.github.io/veille_documentaire/"
+Source = "https://github.com/arn-nvl/veille_documentaire"
 
 [tool.setuptools.packages.find]
 where = ["src"]

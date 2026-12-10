@@ -148,8 +148,7 @@ def construire_consigne():
     Écrit la consigne (le "prompt") envoyée à l'IA : la même pour tous les articles.
     Elle ne contient AUCUN texte venu d'un article (voir decrire_article).
     """
-    return f"""Tu aides un étudiant en BTS SIO option SLAM (développement d'applications)
-à faire sa veille technologique sur l'intelligence artificielle.
+    return f"""Tu aides un développeur à faire sa veille sur l'intelligence artificielle.
 
 Analyse l'article fourni et réponds UNIQUEMENT avec un objet JSON contenant :
 - "resume" : un résumé en français, en 2 ou 3 phrases simples, même si l'article est en anglais ;

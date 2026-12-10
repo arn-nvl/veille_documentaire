@@ -27,79 +27,61 @@
                 <a href="statistiques.html">Statistiques</a>
                 <a href="index.html?favoris=1">Favoris</a>
                 <a href="flux.xml" title="Suivre les articles 4 et 5 étoiles dans un lecteur RSS">Flux RSS</a>
-                <a href="https://github.com/mohamed-ali-akir/veille-ia">Code source</a>
+                <a href="https://github.com/arn-nvl/veille_documentaire">Code source</a>
             </nav>
         </div>
     </header>
 
     <main class="conteneur page-texte">
 
-        <h1>Méthodologie</h1>
+        <h1>Comment ça marche</h1>
         <p class="intro-texte">
-            Comment cette veille est construite, de la collecte des articles jusqu'à leur affichage.
-        </p>
-
-        <!-- ========== OBJECTIF ========== -->
-        <h2>Objectif</h2>
-        <p>
-            Suivre l'actualité de l'<strong>intelligence artificielle</strong> du point de vue
-            d'un <strong>développeur</strong> (BTS SIO option SLAM) : nouveaux modèles, outils
-            de programmation assistée, agents, open source, sécurité et régulation.
-        </p>
-        <p>
-            La veille doit permettre de <strong>retrouver n'importe quel article en moins de
-            30 secondes</strong>, grâce à une recherche instantanée et à des filtres.
+            Une veille sur l'intelligence artificielle qui tourne toute seule : elle lit mes sources,
+            garde ce qui parle d'IA, le fait résumer et noter, puis l'affiche ici.
         </p>
 
         <!-- ========== SCHÉMA ========== -->
-        <h2>Fonctionnement</h2>
+        <h2>En quatre étapes</h2>
         <div class="schema-cadre">
-            <div class="schema-cadre-titre">GitHub Actions : lancé automatiquement le matin et le soir</div>
+            <div class="schema-cadre-titre">Lancé automatiquement chaque matin (8h) et chaque soir (18h)</div>
             <div class="schema">
                 <div class="schema-etape">
-                    <strong>1. Récupérer</strong>
-                    <code>collecte.py</code>
-                    <small>Lit les flux RSS des sources (articles de moins de 30 jours).</small>
+                    <strong>1. Collecter</strong>
+                    <small>Lecture des flux RSS des sources. Les newsletters sont découpées article par article.</small>
                 </div>
                 <div class="schema-fleche" aria-hidden="true">→</div>
                 <div class="schema-etape">
-                    <strong>2. Trier</strong>
-                    <code>tri.py</code>
-                    <small>Filtre par mots-clés, puis l'IA résume, classe et note.</small>
+                    <strong>2. Filtrer</strong>
+                    <small>Seuls les articles qui contiennent un mot lié à l'IA sont gardés.</small>
                 </div>
                 <div class="schema-fleche" aria-hidden="true">→</div>
                 <div class="schema-etape">
-                    <strong>3. Stocker</strong>
-                    <code>data/veille.db</code>
-                    <small>Base SQLite. L'URL unique empêche les doublons.</small>
+                    <strong>3. Résumer et noter</strong>
+                    <small>Gemini résume chaque article en français et lui donne une note de 0 à 5.</small>
                 </div>
                 <div class="schema-fleche" aria-hidden="true">→</div>
                 <div class="schema-etape">
                     <strong>4. Publier</strong>
-                    <code>generer_site.py</code>
-                    <small>Exporte les articles en JSON pour ce site, alerte Discord pour les 4★ et 5★.</small>
+                    <small>Ce site, l'essentiel du jour et de la semaine, le flux RSS.</small>
                 </div>
             </div>
         </div>
 
         <!-- ========== ENTONNOIR (rempli par le script en bas de page) ========== -->
-        <h2>Les chiffres de la veille</h2>
-        <p>Chaque étape élimine les articles hors sujet ou peu utiles :</p>
+        <h2>Les chiffres</h2>
         <div class="entonnoir">
             <div><strong id="stat-collectes">–</strong><span>articles collectés</span></div>
             <div><strong id="stat-gardes">–</strong><span>gardés par les mots-clés</span></div>
             <div><strong id="stat-analyses">–</strong><span>analysés par l'IA</span></div>
-            <div><strong id="stat-affiches">–</strong><span>jugés pertinents et affichés</span></div>
+            <div><strong id="stat-affiches">–</strong><span>affichés sur le site</span></div>
         </div>
 
-        <!-- ========== DÉTAIL DES ÉTAPES ========== -->
-        <h2>1. Les sources</h2>
+        <!-- ========== SOURCES ========== -->
+        <h2>Les sources</h2>
         <p>
-            Les articles viennent de <strong>flux RSS</strong> : un format standard que la
-            plupart des sites d'actualité proposent. Les sources mélangent actualité française
-            et anglaise, blogs officiels des éditeurs d'IA, sites pour développeurs et
-            communautés. La liste se modifie dans le fichier <code>sources.yml</code>, sans
-            toucher au code.
+            De l'actualité IA en français (ActuIA, Next, Le Monde Informatique, Journal du Net)
+            et des newsletters en anglais (Latent Space, TLDR AI…). TLDR AI envoie une édition
+            par jour : chaque article de l'édition devient une ligne à part sur le site.
         </p>
         <div class="tableau-defilant">
             <table>
@@ -108,102 +90,49 @@
             </table>
         </div>
 
-        <h2>2. Le tri en deux temps</h2>
-        <ol>
-            <li>
-                <strong>Filtre par mots-clés</strong> (<code>mots_cles.yml</code>) : rapide et
-                gratuit. Un article qui ne contient aucun mot lié à l'IA est écarté. Les sigles
-                comme « AI » sont cherchés en majuscules pour ne pas confondre avec « j'ai ».
-            </li>
-            <li>
-                <strong>Analyse par une IA</strong> (API Google Gemini, offre gratuite) : pour
-                chaque article gardé, l'IA écrit un résumé en français, choisit 1 à 3 tags dans
-                une liste fixe, donne une note de pertinence de 0 à 5 et
-                <strong>justifie sa note</strong> en une phrase (visible sous chaque article :
-                « Pourquoi 4/5 ? »). La réponse est <strong>vérifiée</strong> par le programme
-                avant d'être enregistrée : tags inconnus supprimés, note ramenée entre 0 et 5.
-                La consigne et le texte de l'article sont envoyés à l'IA séparément, pour
-                qu'un article ne puisse pas lui donner d'ordres.
-            </li>
-        </ol>
-
-        <h2>3. Le stockage</h2>
+        <!-- ========== NOTE ========== -->
+        <h2>La note de 0 à 5</h2>
         <p>
-            Les articles sont enregistrés dans une base <strong>SQLite</strong> (un simple
-            fichier). L'adresse de chaque article est déclarée <code>UNIQUE</code> : un article
-            déjà connu est ignoré. Un article que la même source republie à une autre adresse
-            est repéré grâce à son titre. Toutes les requêtes SQL sont
-            <strong>paramétrées</strong>, ce qui protège contre l'injection SQL.
+            Chaque article est noté par Gemini selon son intérêt pour quelqu'un qui suit
+            l'actualité de l'IA. Gemini ne lit que le titre et le résumé donné par la source,
+            et explique sa note en une phrase (« Pourquoi 4/5 ? » sous chaque article).
         </p>
-
-        <h2>4. La diffusion</h2>
         <ul>
-            <li>
-                <strong>Ce site</strong> est statique (HTML, CSS et JavaScript sans framework),
-                hébergé gratuitement par GitHub Pages. Il lit le fichier
-                <code>articles.json</code> et filtre les articles directement dans le navigateur.
-            </li>
-            <li>
-                <strong>L'essentiel de la semaine</strong> : tous les 7 jours, l'IA lit les
-                articles les mieux notés et écrit une synthèse en 5 points. Chaque point renvoie
-                vers son article d'origine ; un numéro d'article inventé par l'IA est supprimé.
-            </li>
-            <li>
-                <strong>Discord</strong> : les articles notés 4 ou 5 et la synthèse de la
-                semaine sont envoyés automatiquement dans un salon grâce à un webhook.
-            </li>
-            <li>
-                <strong>Les favoris</strong> : une réaction ⭐ sous une alerte Discord ajoute
-                l'article à l'onglet « Favoris » de ce site. Un bot Discord, qui a seulement le
-                droit de lire le salon, relève les réactions à chaque mise à jour.
-            </li>
-            <li>
-                <strong>Un flux RSS</strong> (<a href="flux.xml">flux.xml</a>) : la veille
-                devient elle-même une source. On peut suivre les articles 4 et 5 étoiles dans
-                n'importe quel lecteur RSS (Feedly, Inoreader, Thunderbird…).
-            </li>
+            <li><strong>0</strong> : ne parle pas vraiment d'IA (non affiché)</li>
+            <li><strong>1</strong> anecdotique · <strong>2</strong> peu utile · <strong>3</strong> intéressant · <strong>4</strong> important</li>
+            <li><strong>5</strong> : incontournable (nouveau modèle, outil ou technique qui change la donne)</li>
         </ul>
+        <p>Les articles notés 5 sont mis « À la une », ceux notés 4 ou 5 vont dans le flux RSS.</p>
 
-        <h2>Fréquence</h2>
+        <!-- ========== ESSENTIELS ========== -->
+        <h2>L'essentiel du jour et de la semaine</h2>
         <p>
-            Un <strong>workflow GitHub Actions</strong> lance toute la chaîne
-            <strong>le matin et le soir</strong> (l'essentiel du jour est écrit à 8h), puis enregistre la base et le
-            site mis à jour dans le dépôt. Il peut aussi être lancé à la main (bouton
-            « Run workflow »).
+            Chaque matin à 8h, Gemini relit les articles notés 3 ou plus des dernières 24 heures
+            et en tire 3 à 5 points : <strong>l'essentiel du jour</strong>. Une fois par semaine,
+            même chose sur 7 jours : <strong>l'essentiel de la semaine</strong>. Chaque point
+            renvoie vers son article pour vérifier.
         </p>
 
-        <h2>Limites et esprit critique</h2>
+        <!-- ========== LIMITES ========== -->
+        <h2>À garder en tête</h2>
         <ul>
-            <li>
-                Les résumés et les notes sont produits par une IA : ils peuvent contenir des
-                erreurs. Le lien vers l'article d'origine est toujours fourni pour vérifier.
-            </li>
-            <li>
-                L'offre gratuite de l'API limite le nombre d'analyses par jour : les articles en
-                trop sont analysés au lancement suivant.
-            </li>
-            <li>
-                La majorité des sources sont anglophones : c'est là que l'actualité de l'IA sort
-                en premier. Les résumés sont en français pour faciliter la lecture.
-            </li>
-            <li>
-                Les flux RSS ne donnent qu'un extrait de l'article : l'IA juge à partir du titre
-                et de cet extrait, pas du texte complet.
-            </li>
+            <li>Les résumés et les notes sont écrits par une IA : ils peuvent se tromper. Le lien vers l'article est toujours là.</li>
+            <li>L'IA juge sur le titre et l'extrait, pas sur l'article complet.</li>
+            <li>GitHub ne garantit pas l'heure exacte des lancements automatiques : une mise à jour peut avoir du retard.</li>
+            <li>L'API Gemini est utilisée en offre gratuite : si son quota est atteint, les articles restants sont traités au lancement suivant.</li>
         </ul>
 
         <h2>Technologies</h2>
         <p>
-            Python 3 (feedparser, PyYAML, sqlite3, urllib), SQLite, API Gemini, HTML / CSS /
-            JavaScript, GitHub Actions, GitHub Pages, webhook Discord. Tout est
-            <strong>gratuit</strong>.
+            Python, SQLite, API Gemini, HTML / CSS / JavaScript sans framework, GitHub Actions
+            et GitHub Pages. Tout est <strong>gratuit</strong>.
         </p>
 
     </main>
 
     <footer class="pied">
         <div class="conteneur">
-            Projet de veille technologique · BTS SIO option SLAM ·
+            Veille IA · articles collectés et résumés automatiquement ·
             <a href="index.html">Retour aux articles</a>
         </div>
     </footer>

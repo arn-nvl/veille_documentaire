@@ -20,6 +20,10 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ### Modifié
 
+- Site et README simplifiés : présentation générale de la veille, méthodologie réécrite (note, sources, essentiels),
+  liens vers ce dépôt et son site (`URL_SITE`, `pyproject.toml`). `EPREUVE.md` supprimé. La consigne
+  donnée à l'IA parle d'un développeur qui fait sa veille (consigne simplifiée).
+
 - La veille du matin tourne à 6h et 7h UTC (au lieu de 5h) pour que l'une des deux tombe à 8h à Paris,
   en hiver comme en été.
 - Table `essentiels` : nouvelle colonne `periode` (`semaine` ou `jour`), ajoutée automatiquement aux bases existantes.
