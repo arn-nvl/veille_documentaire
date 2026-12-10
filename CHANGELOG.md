@@ -9,6 +9,11 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ### Ajouté
 
+- **TLDR AI article par article** : le flux de TLDR AI ne donne qu'une entrée par jour (l'édition
+  entière). Chaque édition est maintenant découpée en articles (titre, lien vers le vrai site, résumé de
+  TLDR), sans les encarts « Sponsor » (`tldr.py`, option `decouper: tldr` dans `sources.yml`). Les
+  éditions déjà en base comme un seul article sont remplacées par leurs articles.
+
 - **L'essentiel du jour** : chaque matin à 8h (heure de Paris), l'IA résume en 3 à 5 points sourcés les
   nouvelles majeures des dernières 24 heures. Affiché en haut du site, au-dessus de l'essentiel de la
   semaine (pas envoyé sur Discord). Commande `python -m veille essentiel --jour [--forcer]`.

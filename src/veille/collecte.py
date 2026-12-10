@@ -26,6 +26,7 @@ from urllib.parse import urlsplit
 import feedparser  # bibliothèque qui sait lire les flux RSS
 import yaml        # bibliothèque qui sait lire le fichier sources.yml
 
+from . import tldr
 from .base import ouvrir_base  # notre module partagé (base.py)
 from .commun import RACINE, USER_AGENT
 from .reseau import ERREURS_RESEAU, lire_reponse
@@ -67,6 +68,10 @@ LONGUEUR_MAX_URL = 2000
 # nombre vu dans la vraie base est 71 (premier lancement) ; un flux piégé de 5 Mo pouvait
 # en ajouter des dizaines de milliers d'un coup, à analyser puis à afficher sur le site.
 MAX_NOUVEAUX_PAR_FLUX = 200
+
+# Sources dont chaque entrée du flux est une édition entière, à découper en articles
+# (option « decouper » dans sources.yml). Voir tldr.py.
+DECOUPAGES = {"tldr": tldr.extraire_articles}
 
 
 # ---------- Fonctions ----------
@@ -217,6 +222,75 @@ def deja_publie(connexion, nom_source, titre):
     return doublon is not None
 
 
+def enregistrer_article(connexion, source, titre, url, date, description, maintenant):
+    """
+    Enregistre un article s'il est nouveau. Renvoie 1 s'il a été ajouté, 0 sinon
+    (titre vide, déjà publié dans cette source, ou adresse déjà en base).
+    """
+    titre = nettoyer_texte(titre)
+    if not titre:
+        return 0  # titre fait seulement de balises ou d'espaces : il serait vide sur le site
+    if deja_publie(connexion, source["nom"], titre):
+        return 0  # même article republié à une autre adresse
+
+    # "INSERT OR IGNORE" : si l'URL existe déjà, SQLite ignore l'article
+    curseur = connexion.execute(
+        """
+        INSERT OR IGNORE INTO articles
+            (titre, url, source, categorie,
+             date_publication, date_collecte, description)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+        """,
+        (titre, url, source["nom"], source.get("categorie"), date, maintenant,
+         nettoyer_texte(description)),
+    )
+    return curseur.rowcount  # 1 si ajouté, 0 si déjà présent
+
+
+def telecharger_page(url):
+    """Télécharge une page web (édition de newsletter). Renvoie son texte, ou None."""
+    requete = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+    try:
+        with urllib.request.urlopen(requete, timeout=DELAI_MAX) as reponse:
+            return lire_reponse(reponse).decode("utf-8", errors="replace")
+    except ERREURS_RESEAU as erreur:
+        print(f"  Page impossible à télécharger ({url}) : {erreur}")
+        return None
+
+
+def collecter_edition(connexion, source, url_edition, date, maintenant, decoupage):
+    """
+    Découpe une édition de newsletter (une entrée du flux) en articles et les enregistre.
+    Chaque édition n'est découpée qu'une fois (table editions_decoupees).
+    Renvoie le nombre de nouveaux articles, ou None si la page ne répond pas ou ne contient
+    aucun article (on réessaiera au prochain lancement).
+    """
+    deja = connexion.execute(
+        "SELECT 1 FROM editions_decoupees WHERE url = ?", (url_edition,)).fetchone()
+    if deja:
+        return 0
+    page = telecharger_page(url_edition)
+    if page is None:
+        return None
+    articles = decoupage(page)
+    if not articles:
+        print(f"  {source['nom']} : aucun article trouvé dans {url_edition}, nouvel essai plus tard")
+        return None
+
+    nouveaux = 0
+    for article in articles:
+        if est_lien_web(article["url"]):
+            nouveaux += enregistrer_article(connexion, source, article["titre"], article["url"],
+                                            date, article["resume"], maintenant)
+    # L'édition entière avait pu être enregistrée comme un seul article (avant le découpage) :
+    # elle est remplacée par ses articles
+    connexion.execute("DELETE FROM articles WHERE url = ?", (url_edition,))
+    connexion.execute("INSERT INTO editions_decoupees (url, date_decoupage) VALUES (?, ?)",
+                      (url_edition, maintenant))
+    time.sleep(PAUSE_ENTRE_SOURCES)  # politesse envers le site de la newsletter
+    return nouveaux
+
+
 def collecter_source(connexion, source):
     """
     Télécharge le flux d'une source et enregistre ses nouveaux articles.
@@ -238,6 +312,7 @@ def collecter_source(connexion, source):
 
     nouveaux = 0
     maintenant = datetime.now(timezone.utc).isoformat()
+    edition_ratee = False  # une édition n'a pas pu être découpée : il faudra relire le flux
 
     for entree in flux.entries:
         if nouveaux >= MAX_NOUVEAUX_PAR_FLUX:
@@ -254,39 +329,28 @@ def collecter_source(connexion, source):
         if est_trop_ancien(date):
             continue  # article trop vieux, on passe au suivant
 
-        titre = nettoyer_texte(titre)
-        if not titre:
-            continue  # titre fait seulement de balises ou d'espaces : il serait vide sur le site
-        if deja_publie(connexion, source["nom"], titre):
-            continue  # même article republié à une autre adresse, on passe au suivant
+        decoupage = DECOUPAGES.get(source.get("decouper"))
+        if decoupage is not None:
+            # Une entrée = une édition de newsletter : on enregistre chacun de ses articles
+            resultat = collecter_edition(connexion, source, url, date, maintenant, decoupage)
+            if resultat is None:
+                edition_ratee = True
+            else:
+                nouveaux += resultat
+            continue
 
-        # "INSERT OR IGNORE" : si l'URL existe déjà, SQLite ignore l'article
-        curseur = connexion.execute(
-            """
-            INSERT OR IGNORE INTO articles
-                (titre, url, source, categorie,
-                 date_publication, date_collecte, description)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
-            """,
-            (
-                titre,
-                url,
-                source["nom"],
-                source.get("categorie"),
-                date,
-                maintenant,
-                nettoyer_texte(entree.get("summary")),
-            ),
-        )
-        nouveaux += curseur.rowcount  # 1 si ajouté, 0 si déjà présent
+        nouveaux += enregistrer_article(connexion, source, titre, url, date,
+                                        entree.get("summary"), maintenant)
 
     # On garde les étiquettes de ce téléchargement pour le prochain (voir telecharger_flux).
     # Elles sont enregistrées dans le même commit que les articles : si le script plante
     # avant, on ne risque pas d'avoir les étiquettes sans les articles qui vont avec.
+    # Si une édition n'a pas pu être découpée, on oublie les étiquettes : au prochain
+    # lancement, le flux est relu en entier et l'édition est retentée.
     connexion.execute(
         "INSERT OR REPLACE INTO cache_flux (url, etag, last_modified) VALUES (?, ?, ?)",
-        (source["url"], etiquette_valide(entetes.get("ETag")),
-         etiquette_valide(entetes.get("Last-Modified"))),
+        (source["url"], None if edition_ratee else etiquette_valide(entetes.get("ETag")),
+         None if edition_ratee else etiquette_valide(entetes.get("Last-Modified"))),
     )
     connexion.commit()
     return nouveaux
