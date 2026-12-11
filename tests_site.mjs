@@ -199,3 +199,54 @@ test("l'essentiel d'avant-hier n'est pas affiché comme celui du jour", () => {
     assert.equal(app.essentielDuJourRecent(null), null);
     assert.equal(app.essentielDuJourRecent(undefined), null);
 });
+
+// ---------- Filtres à choix multiples et tri ----------
+
+const ARTICLES_FILTRES = [
+    { titre: "Bêta", source: "Next", note: 4, tags: ["LLM"], date: "2026-12-10T08:00:00+00:00", texteRecherche: "beta" },
+    { titre: "alpha", source: "TLDR AI", note: 5, tags: ["Agents IA", "LLM"], date: "2026-12-09T08:00:00+00:00", texteRecherche: "alpha" },
+    { titre: "Gamma", source: "ActuIA", note: 3, tags: ["Sécurité"], date: "2026-12-11T08:00:00+00:00", texteRecherche: "gamma" },
+    { titre: "Delta", source: "Next", note: 2, tags: ["Robotique"], date: "2026-12-01T08:00:00+00:00", texteRecherche: "delta" },
+];
+const titres = articles => articles.map(article => article.titre);
+
+test("plusieurs sources cochées : un article doit venir de l'une d'elles", () => {
+    const app = chargerApp();
+    const resultat = app.filtrerEtTrier(ARTICLES_FILTRES, { sources: new Set(["Next", "ActuIA"]) });
+    assert.deepEqual(titres(resultat), ["Gamma", "Bêta", "Delta"]);
+});
+
+test("les critères se combinent : sources ET notes ET tags", () => {
+    const app = chargerApp();
+    const resultat = app.filtrerEtTrier(ARTICLES_FILTRES, {
+        sources: new Set(["Next", "TLDR AI"]), notes: new Set([4, 5]), tags: new Set(["LLM", "Sécurité"]),
+    });
+    assert.deepEqual(titres(resultat), ["Bêta", "alpha"]);
+    // Plusieurs tags cochés : un seul suffit
+    assert.deepEqual(titres(app.filtrerEtTrier(ARTICLES_FILTRES, { tags: new Set(["Agents IA", "Robotique"]) })),
+        ["alpha", "Delta"]);
+});
+
+test("aucun critère coché : tous les articles, du plus récent au plus ancien", () => {
+    const app = chargerApp();
+    assert.deepEqual(titres(app.filtrerEtTrier(ARTICLES_FILTRES, {})), ["Gamma", "Bêta", "alpha", "Delta"]);
+});
+
+test("les six tris", () => {
+    const app = chargerApp();
+    const trier = tri => titres(app.filtrerEtTrier(ARTICLES_FILTRES, { tri }));
+    assert.deepEqual(trier("date-asc"), ["Delta", "alpha", "Bêta", "Gamma"]);
+    assert.deepEqual(trier("note"), ["alpha", "Bêta", "Gamma", "Delta"]);
+    assert.deepEqual(trier("note-asc"), ["Delta", "Gamma", "Bêta", "alpha"]);
+    assert.deepEqual(trier("source"), ["Gamma", "Bêta", "Delta", "alpha"]);
+    assert.deepEqual(trier("titre"), ["alpha", "Bêta", "Delta", "Gamma"]);
+    assert.deepEqual(trier("inconnu"), ["Gamma", "Bêta", "alpha", "Delta"]);  // repli : plus récents
+});
+
+test("la période se combine avec les autres critères", () => {
+    const app = chargerApp();
+    const resultat = app.filtrerEtTrier(ARTICLES_FILTRES, {
+        jours: 7, sources: new Set(["Next"]), maintenant: Date.parse("2026-12-11T12:00:00+00:00"),
+    });
+    assert.deepEqual(titres(resultat), ["Bêta"]);
+});

@@ -63,9 +63,6 @@
             </div>
 
             <div class="filtres">
-                <label>Source
-                    <select id="filtre-source"><option value="">Toutes</option></select>
-                </label>
                 <label>Période
                     <select id="filtre-periode">
                         <option value="0">Tout</option>
@@ -74,23 +71,32 @@
                         <option value="30">30 jours</option>
                     </select>
                 </label>
-                <label>Note minimale
-                    <select id="filtre-note">
-                        <option value="1">Toutes</option>
-                        <option value="3">★★★ et plus</option>
-                        <option value="4">★★★★ et plus</option>
-                        <option value="5">★★★★★</option>
-                    </select>
-                </label>
                 <label>Trier par
                     <select id="filtre-tri">
                         <option value="date">Plus récents</option>
+                        <option value="date-asc">Plus anciens</option>
                         <option value="note">Mieux notés</option>
+                        <option value="note-asc">Moins bien notés</option>
+                        <option value="source">Source (A → Z)</option>
+                        <option value="titre">Titre (A → Z)</option>
                     </select>
                 </label>
             </div>
 
-            <div id="liste-tags" class="tags-filtre" aria-label="Filtrer par tag"></div>
+            <!-- Filtres à choix multiples : on peut cocher plusieurs valeurs dans chaque groupe.
+                 Dans un groupe, un article doit en avoir AU MOINS UNE ; entre les groupes, TOUTES. -->
+            <div class="groupe-filtre">
+                <span class="groupe-titre">Sources</span>
+                <div id="liste-sources" class="tags-filtre" aria-label="Filtrer par source (plusieurs choix possibles)"></div>
+            </div>
+            <div class="groupe-filtre">
+                <span class="groupe-titre">Notes</span>
+                <div id="liste-notes" class="tags-filtre" aria-label="Filtrer par note (plusieurs choix possibles)"></div>
+            </div>
+            <div class="groupe-filtre">
+                <span class="groupe-titre">Tags</span>
+                <div id="liste-tags" class="tags-filtre" aria-label="Filtrer par tag (plusieurs choix possibles)"></div>
+            </div>
         </section>
 
         <!-- ========== L'ESSENTIEL DU JOUR (synthèse IA de 8h, cachée pendant une recherche) ========== -->
