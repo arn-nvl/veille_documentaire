@@ -17,7 +17,7 @@ sur un site.
 - **Filtre** par mots-clés (`mots_cles.yml`) : seuls les articles qui parlent d'IA sont gardés.
 - **Résumé et note** par Gemini : résumé en français, 1 à 3 tags, note de 0 à 5 et une phrase qui
   justifie la note.
-- **L'essentiel du jour** : chaque matin à 8h, les nouvelles majeures des dernières 24 heures en 3 à 5
+- **L'essentiel du jour** : chaque matin de semaine à 8h, les nouvelles majeures des dernières 24 heures en 3 à 5
   points, chacun relié à son article.
 - **L'essentiel de la semaine** : la même chose sur 7 jours, en 5 points.
 - **Le site** : recherche instantanée, filtres à choix multiples (plusieurs sources, notes et tags à la
@@ -60,6 +60,9 @@ Tout tourne sur **GitHub Actions** (`.github/workflows/veille.yml`), sans ordina
 - le **matin** (lancements à 6h07 et 7h07 UTC : l'un des deux tombe à 8h à Paris, en hiver comme en été,
   plus deux rattrapages à 8h07 et 9h07 UTC), avec l'essentiel du jour, écrit une seule fois par jour ;
 - le **soir** (17h07 UTC, soit 18h07 à Paris en hiver).
+
+Du lundi au vendredi seulement : rien ne tourne le week-end, et la collecte du lundi matin récupère
+les articles publiés entre-temps.
 
 On peut aussi la lancer à la main : onglet Actions > « Veille automatique » > « Run workflow ».
 
