@@ -17,11 +17,14 @@ name: Veille automatique
 
 on:
   # Le matin et le soir. L'heure est en UTC (temps universel), sans changement d'heure :
-  #   6h et 7h UTC : l'un des deux tombe à 8h à Paris, en hiver (7h UTC) comme en été (6h UTC).
-  #   La veille tourne aux deux, mais l'essentiel du jour n'est écrit qu'une fois, à 8h à Paris.
-  #   17h UTC = 19h à Paris en été (18h en hiver)
+  #   6h07 et 7h07 UTC : l'un des deux tombe à 8h à Paris, en hiver (7h UTC) comme en été (6h UTC).
+  #   8h07 et 9h07 UTC : rattrapage. En décembre 2026, GitHub a sauté ou retardé de plusieurs
+  #   heures des lancements programmés. La veille tourne à chaque lancement, mais l'essentiel
+  #   du jour n'est écrit qu'une fois par jour, au premier lancement après 8h à Paris.
+  #   17h07 UTC = 18h07 à Paris en hiver (19h07 en été).
+  #   Minute 7 et pas 0 : GitHub est le plus chargé à l'heure pile, et c'est là qu'il saute des lancements.
   schedule:
-    - cron: "0 6,7,17 * * *"
+    - cron: "7 6,7,8,9,17 * * *"
   # Ajoute un bouton "Run workflow" pour lancer la veille à la main (démo)
   workflow_dispatch:
 

@@ -57,9 +57,9 @@ Pour ajouter une source, ajoute un bloc dans `sources.yml` :
 
 Tout tourne sur **GitHub Actions** (`.github/workflows/veille.yml`), sans ordinateur allumé :
 
-- le **matin** (lancements à 6h et 7h UTC : l'un des deux tombe à 8h à Paris, en hiver comme en été),
-  avec l'essentiel du jour ;
-- le **soir** (17h UTC, soit 18h à Paris en hiver).
+- le **matin** (lancements à 6h07 et 7h07 UTC : l'un des deux tombe à 8h à Paris, en hiver comme en été,
+  plus deux rattrapages à 8h07 et 9h07 UTC), avec l'essentiel du jour, écrit une seule fois par jour ;
+- le **soir** (17h07 UTC, soit 18h07 à Paris en hiver).
 
 On peut aussi la lancer à la main : onglet Actions > « Veille automatique » > « Run workflow ».
 
