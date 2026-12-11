@@ -23,8 +23,10 @@ on:
   #   du jour n'est écrit qu'une fois par jour, au premier lancement après 8h à Paris.
   #   17h07 UTC = 18h07 à Paris en hiver (19h07 en été).
   #   Minute 7 et pas 0 : GitHub est le plus chargé à l'heure pile, et c'est là qu'il saute des lancements.
+  #   Du lundi au vendredi seulement (1-5) : pas de veille le week-end. Le lundi matin,
+  #   la collecte récupère les articles publiés pendant le week-end.
   schedule:
-    - cron: "7 6,7,8,9,17 * * *"
+    - cron: "7 6,7,8,9,17 * * 1-5"
   # Ajoute un bouton "Run workflow" pour lancer la veille à la main (démo)
   workflow_dispatch:
 

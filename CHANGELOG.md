@@ -7,6 +7,11 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ## [Non publié]
 
+### Modifié
+
+- **Veille du lundi au vendredi** : les lancements automatiques ne tournent plus le samedi et le
+  dimanche. La collecte du lundi matin récupère les articles du week-end.
+
 ### Ajouté
 
 - **Filtres à choix multiples et tri** sur le site : sources, notes et tags se cochent à plusieurs (un
