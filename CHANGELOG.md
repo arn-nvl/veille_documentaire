@@ -20,6 +20,10 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ### Modifié
 
+- Veille plus fiable : lancements programmés à la minute 7 (moins chargée que l'heure pile) et deux
+  rattrapages le matin (8h07 et 9h07 UTC). La publication GitHub Pages est retentée une fois après 60 s
+  si GitHub ne trouve pas encore le site envoyé.
+
 - Site et README simplifiés : présentation générale de la veille, méthodologie réécrite (note, sources, essentiels),
   liens vers ce dépôt et son site (`URL_SITE`, `pyproject.toml`). `EPREUVE.md` supprimé. La consigne
   donnée à l'IA parle d'un développeur qui fait sa veille (consigne simplifiée).

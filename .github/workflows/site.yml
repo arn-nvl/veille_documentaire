@@ -37,7 +37,7 @@ jobs:
     timeout-minutes: 15  # une publication dure moins d'une minute
     environment:
       name: github-pages
-      url: ${{ steps.publication.outputs.page_url }}
+      url: ${{ steps.publication.outputs.page_url || steps.publication_bis.outputs.page_url }}
     steps:
       # Actions désignées par leur commit (SHA) et non par une étiquette : voir veille.yml
       - name: Récupérer le code du site (main)
@@ -54,6 +54,19 @@ jobs:
         with:
           path: docs
 
+      # En décembre 2026, la publication a plusieurs fois échoué juste après l'envoi du site :
+      # « No artifacts named github-pages were found » (GitHub ne voit pas encore le fichier
+      # qu'on vient de lui envoyer). On attend un peu et on réessaie une fois, dans le même lancement.
       - name: Publier
         id: publication
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+
+      - name: Attendre avant un nouvel essai
+        if: steps.publication.outcome == 'failure'
+        run: sleep 60
+
+      - name: Publier (nouvel essai)
+        id: publication_bis
+        if: steps.publication.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
