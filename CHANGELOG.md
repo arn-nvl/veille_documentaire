@@ -9,6 +9,11 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ### Ajouté
 
+- **Filtres à choix multiples et tri** sur le site : sources, notes et tags se cochent à plusieurs (un
+  article doit avoir au moins une valeur cochée dans chaque groupe, et passer tous les groupes). Six tris :
+  plus récents, plus anciens, mieux notés, moins bien notés, source (A → Z), titre (A → Z). Les choix sont
+  gardés dans l'adresse de la page (`?source=Next,TLDR%20AI&note=4,5&tri=note`).
+
 - **TLDR AI article par article** : le flux de TLDR AI ne donne qu'une entrée par jour (l'édition
   entière). Chaque édition est maintenant découpée en articles (titre, lien vers le vrai site, résumé de
   TLDR), sans les encarts « Sponsor » (`tldr.py`, option `decouper: tldr` dans `sources.yml`). Les

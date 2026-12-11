@@ -16,11 +16,11 @@ const UN_JOUR = 24 * 60 * 60 * 1000;  // un jour en millisecondes
 // ---------- Éléments de la page ----------
 
 const champRecherche = document.getElementById("champ-recherche");
-const filtreSource = document.getElementById("filtre-source");
 const filtrePeriode = document.getElementById("filtre-periode");
-const filtreNote = document.getElementById("filtre-note");
 const filtreTri = document.getElementById("filtre-tri");
 const listeTags = document.getElementById("liste-tags");
+const listeSources = document.getElementById("liste-sources");
+const listeNotes = document.getElementById("liste-notes");
 const listeArticles = document.getElementById("liste-articles");
 const compteur = document.getElementById("compteur");
 const boutonPlus = document.getElementById("bouton-plus");
@@ -35,7 +35,10 @@ const listeUne = document.getElementById("liste-une");
 // ---------- État de l'application ----------
 
 let tousLesArticles = [];          // tous les articles du fichier JSON
-let tagActif = "";                 // tag cliqué ("" = aucun)
+// Filtres à choix multiples : ensembles vides = pas de filtre
+const sourcesActives = new Set();   // sources cochées
+const notesActives = new Set();     // notes cochées (1 à 5)
+const tagsActifs = new Set();       // tags cochés
 let nombreAffiches = NOMBRE_PAR_PAGE;
 let essentielSemaine = null;        // synthèse de la semaine (null = aucune)
 let essentielJour = null;           // synthèse du jour (null = aucune, ou plus d'un jour)
@@ -148,37 +151,57 @@ function motsCherches() {
     return normaliser(champRecherche.value).split(/\s+/).filter(mot => mot !== "");
 }
 
-/** Renvoie la liste des articles qui passent TOUS les filtres, triée. */
-function filtrerArticles() {
-    const mots = motsCherches();
-    const source = filtreSource.value;
-    const noteMinimale = Number(filtreNote.value);
-    const jours = Number(filtrePeriode.value);
-    const dateLimite = Date.now() - jours * UN_JOUR;
+/**
+ * Garde les articles qui passent TOUS les critères, puis les trie.
+ * Dans un critère à choix multiples (sources, notes, tags), un article doit avoir
+ * AU MOINS UNE des valeurs cochées ; un ensemble vide ne filtre rien.
+ * Fonction pure (elle ne lit pas la page) : elle est testée dans tests_site.mjs.
+ */
+function filtrerEtTrier(articles, criteres) {
+    const { mots = [], sources = new Set(), notes = new Set(), tags = new Set(),
+            jours = 0, favoris = false, tri = "date", maintenant = Date.now() } = criteres;
+    const dateLimite = maintenant - jours * UN_JOUR;
 
-    const resultats = tousLesArticles.filter(article =>
+    const resultats = articles.filter(article =>
         // Chaque mot tapé doit apparaître quelque part dans l'article
         mots.every(mot => article.texteRecherche.includes(mot))
-        && (source === "" || article.source === source)
-        && (tagActif === "" || article.tags.includes(tagActif))
-        && article.note >= noteMinimale
+        && (sources.size === 0 || sources.has(article.source))
+        && (notes.size === 0 || notes.has(article.note))
+        && (tags.size === 0 || article.tags.some(tag => tags.has(tag)))
         && (jours === 0 || new Date(article.date).getTime() >= dateLimite)
-        && (!afficherFavoris || article.favori)
+        && (!favoris || article.favori)
     );
 
-    if (filtreTri.value === "note") {
-        // Mieux notés d'abord ; à note égale, le plus récent d'abord
-        resultats.sort((a, b) => b.note - a.note || b.date.localeCompare(a.date));
-    } else {
-        resultats.sort((a, b) => b.date.localeCompare(a.date));
-    }
-    return resultats;
+    const plusRecent = (a, b) => b.date.localeCompare(a.date);
+    const comparaisons = {
+        "date": plusRecent,
+        "date-asc": (a, b) => a.date.localeCompare(b.date),
+        // À note égale, le plus récent d'abord
+        "note": (a, b) => b.note - a.note || plusRecent(a, b),
+        "note-asc": (a, b) => a.note - b.note || plusRecent(a, b),
+        "source": (a, b) => a.source.localeCompare(b.source, "fr") || plusRecent(a, b),
+        "titre": (a, b) => a.titre.localeCompare(b.titre, "fr", { sensitivity: "base" }),
+    };
+    return resultats.sort(comparaisons[tri] || plusRecent);
 }
 
-/** Vrai si l'utilisateur a tapé un mot ou choisi un filtre. */
+/** Renvoie la liste des articles qui passent les filtres choisis sur la page, triée. */
+function filtrerArticles() {
+    return filtrerEtTrier(tousLesArticles, {
+        mots: motsCherches(),
+        sources: sourcesActives,
+        notes: notesActives,
+        tags: tagsActifs,
+        jours: Number(filtrePeriode.value),
+        favoris: afficherFavoris,
+        tri: filtreTri.value,
+    });
+}
+
+/** Vrai si l'utilisateur a tapé un mot ou choisi un filtre (le tri n'en est pas un). */
 function filtresActifs() {
-    return champRecherche.value.trim() !== "" || filtreSource.value !== ""
-        || filtrePeriode.value !== "0" || filtreNote.value !== "1" || tagActif !== ""
+    return champRecherche.value.trim() !== "" || filtrePeriode.value !== "0"
+        || sourcesActives.size > 0 || notesActives.size > 0 || tagsActifs.size > 0
         || afficherFavoris;
 }
 
@@ -282,9 +305,12 @@ function afficher() {
     }
     boutonPlus.hidden = resultats.length <= nombreAffiches;
 
-    // Boutons de tags : on met en valeur le tag actif
-    for (const bouton of listeTags.querySelectorAll(".tag")) {
-        bouton.setAttribute("aria-pressed", bouton.dataset.tag === tagActif);
+    // Boutons des filtres à choix multiples : on met en valeur ceux qui sont cochés
+    for (const [liste, actifs] of [[listeTags, tagsActifs], [listeSources, sourcesActives],
+                                   [listeNotes, notesActives]]) {
+        for (const bouton of liste.querySelectorAll(".tag")) {
+            bouton.setAttribute("aria-pressed", actifs.has(valeurDuBouton(bouton)));
+        }
     }
 
     memoriserDansAdresse();
@@ -346,39 +372,61 @@ function remplirEssentiel(synthese, id, periode) {
     }
 }
 
-/** Crée les boutons de tags, avec le nombre d'articles de chaque tag. */
-function creerBoutonsTags() {
-    const compte = {};
+/** Crée un bouton à cocher (source, note ou tag) avec son nombre d'articles. */
+function creerBoutonFiltre(liste, actifs, valeur, texte, nombre) {
+    const bouton = creerElement("button", "tag", texte);
+    bouton.type = "button";
+    bouton.dataset.valeur = String(valeur);
+    bouton.dataset.numerique = typeof valeur === "number" ? "1" : "";
+    bouton.appendChild(creerElement("span", "tag-nombre", nombre));
+    bouton.addEventListener("click", () => basculer(actifs, valeur));
+    liste.appendChild(bouton);
+}
+
+/** Valeur d'un bouton à cocher (les notes sont des nombres, le reste du texte). */
+function valeurDuBouton(bouton) {
+    return bouton.dataset.numerique ? Number(bouton.dataset.valeur) : bouton.dataset.valeur;
+}
+
+/** Compte les articles par valeur : { valeur: nombre }. */
+function compterPar(valeursDeLArticle) {
+    const compte = new Map();
     for (const article of tousLesArticles) {
-        for (const tag of article.tags) {
-            compte[tag] = (compte[tag] || 0) + 1;
+        for (const valeur of valeursDeLArticle(article)) {
+            compte.set(valeur, (compte.get(valeur) || 0) + 1);
         }
     }
-    const tagsTries = Object.keys(compte).sort((a, b) => compte[b] - compte[a]);
+    return compte;
+}
 
-    for (const tag of tagsTries) {
-        const bouton = creerElement("button", "tag", tag);
-        bouton.type = "button";
-        bouton.dataset.tag = tag;
-        bouton.appendChild(creerElement("span", "tag-nombre", compte[tag]));
-        bouton.addEventListener("click", () => choisirTag(tag));
-        listeTags.appendChild(bouton);
+/** Crée les boutons des tags, des sources et des notes. */
+function creerBoutonsFiltres() {
+    const tags = compterPar(article => article.tags);
+    for (const tag of [...tags.keys()].sort((a, b) => tags.get(b) - tags.get(a))) {
+        creerBoutonFiltre(listeTags, tagsActifs, tag, tag, tags.get(tag));
+    }
+    const sources = compterPar(article => [article.source]);
+    for (const source of [...sources.keys()].sort((a, b) => a.localeCompare(b, "fr"))) {
+        creerBoutonFiltre(listeSources, sourcesActives, source, source, sources.get(source));
+    }
+    const notes = compterPar(article => [article.note]);
+    for (const note of [5, 4, 3, 2, 1].filter(note => notes.has(note))) {
+        creerBoutonFiltre(listeNotes, notesActives, note, "★".repeat(note), notes.get(note));
     }
 }
 
-/** Remplit la liste déroulante des sources. */
-function remplirSources() {
-    const sources = [...new Set(tousLesArticles.map(article => article.source))].sort();
-    for (const source of sources) {
-        const option = creerElement("option", "", source);
-        option.value = source;
-        filtreSource.appendChild(option);
-    }
+/** Clic sur un tag, une source ou une note : on le coche, ou on le décoche s'il l'était. */
+function basculer(actifs, valeur) {
+    if (actifs.has(valeur)) actifs.delete(valeur);
+    else actifs.add(valeur);
+    nombreAffiches = NOMBRE_PAR_PAGE;
+    afficher();
 }
 
-/** Clic sur un tag : on l'active, ou on le désactive s'il l'était déjà. */
+/** Clic sur un tag dans un article : on ne garde que ce tag, et on remonte aux résultats. */
 function choisirTag(tag) {
-    tagActif = tagActif === tag ? "" : tag;
+    tagsActifs.clear();
+    tagsActifs.add(tag);
     nombreAffiches = NOMBRE_PAR_PAGE;
     afficher();
     window.scrollTo({ top: document.querySelector(".recherche").offsetTop, behavior: "smooth" });
@@ -389,7 +437,12 @@ function choisirTag(tag) {
 function memoriserDansAdresse() {
     const parametres = new URLSearchParams();
     if (champRecherche.value.trim()) parametres.set("q", champRecherche.value.trim());
-    if (tagActif) parametres.set("tag", tagActif);
+    // Plusieurs valeurs : séparées par des virgules (?tag=LLM,Agents%20IA)
+    if (sourcesActives.size) parametres.set("source", [...sourcesActives].join(","));
+    if (notesActives.size) parametres.set("note", [...notesActives].join(","));
+    if (tagsActifs.size) parametres.set("tag", [...tagsActifs].join(","));
+    if (filtrePeriode.value !== "0") parametres.set("periode", filtrePeriode.value);
+    if (filtreTri.value !== "date") parametres.set("tri", filtreTri.value);
     if (afficherFavoris) parametres.set("favoris", "1");
     const adresse = parametres.toString() ? `?${parametres}` : location.pathname;
     history.replaceState(null, "", adresse);
@@ -442,14 +495,23 @@ async function demarrer() {
         return;
     }
 
-    remplirSources();
-    creerBoutonsTags();
+    creerBoutonsFiltres();
     remplirEssentiels();
 
     // Reprend la recherche contenue dans l'adresse (ex : ?q=agent)
     const parametres = new URLSearchParams(location.search);
     champRecherche.value = parametres.get("q") || "";
-    tagActif = parametres.get("tag") || "";
+    const liste = nom => (parametres.get(nom) || "").split(",").filter(valeur => valeur !== "");
+    for (const tag of liste("tag")) tagsActifs.add(tag);
+    for (const source of liste("source")) sourcesActives.add(source);
+    for (const note of liste("note").map(Number)) {
+        if (Number.isInteger(note) && note >= 1 && note <= 5) notesActives.add(note);
+    }
+    // Seules les valeurs prévues dans les listes déroulantes sont reprises
+    if (["0", "1", "7", "30"].includes(parametres.get("periode"))) filtrePeriode.value = parametres.get("periode");
+    if ([...filtreTri.options].some(option => option.value === parametres.get("tri"))) {
+        filtreTri.value = parametres.get("tri");
+    }
     afficherFavoris = parametres.get("favoris") === "1";
     document.getElementById("nombre-favoris").textContent =
         tousLesArticles.filter(article => article.favori).length;
@@ -466,7 +528,7 @@ champRecherche.addEventListener("input", () => {
     afficher();
 });
 
-for (const filtre of [filtreSource, filtrePeriode, filtreNote, filtreTri]) {
+for (const filtre of [filtrePeriode, filtreTri]) {
     filtre.addEventListener("change", () => {
         nombreAffiches = NOMBRE_PAR_PAGE;
         afficher();
@@ -490,10 +552,10 @@ for (const [onglet, favoris] of [[ongletTous, false], [ongletFavoris, true]]) {
 boutonEffacer.addEventListener("click", () => {
     afficherFavoris = false;
     champRecherche.value = "";
-    filtreSource.value = "";
     filtrePeriode.value = "0";
-    filtreNote.value = "1";
-    tagActif = "";
+    sourcesActives.clear();
+    notesActives.clear();
+    tagsActifs.clear();
     nombreAffiches = NOMBRE_PAR_PAGE;
     afficher();
     champRecherche.focus();

@@ -20,8 +20,8 @@ sur un site.
 - **L'essentiel du jour** : chaque matin à 8h, les nouvelles majeures des dernières 24 heures en 3 à 5
   points, chacun relié à son article.
 - **L'essentiel de la semaine** : la même chose sur 7 jours, en 5 points.
-- **Le site** : recherche instantanée, filtres (source, période, note, tag), « À la une » (articles
-  notés 5), favoris, pages Méthodologie et Statistiques.
+- **Le site** : recherche instantanée, filtres à choix multiples (plusieurs sources, notes et tags à la
+  fois), période, six tris, « À la une » (articles notés 5), favoris, pages Méthodologie et Statistiques.
 - **En option** : alertes Discord pour les articles notés 4 ou 5, et favoris par réaction ⭐.
 
 ## La note de 0 à 5
