@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Veille IA : les articles importants</title>
+    <link>https://arn-nvl.github.io/veille_documentaire/</link>
+    <description>Actualité de l'intelligence artificielle pour les développeurs, résumée et notée par une IA (articles notés 4 ou 5 sur 5).</description>
+    <language>fr</language>
+    <lastBuildDate>Sat, 12 Dec 2026 08:43:46 +0000</lastBuildDate>
+    <item>
+      <title>[AINews] GPT-6.3 Astra: OpenAI's 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode</title>
+      <link>https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/</link>
+      <guid>https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/</guid>
+      <pubDate>Sat, 12 Dec 2026 04:30:34 +0000</pubDate>
+      <description>OpenAI a annoncé le modèle GPT-6.3 Astra pour son onzième anniversaire, offrant des performances accrues, un coût réduit et des capacités natives en audio, vidéo et rendu 3D. Cette nouvelle version introduit également un mode persistant pour les agents et les flux de travail complexes.
+
+★★★★★ · Latent Space</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>"Leboncoin doit devenir la plateforme préférée des agents IA"</title>
+      <link>https://www.journaldunet.com/intelligence-artificielle/1560199-nous-voulons-que-leboncoin-devienne-la-plateforme-preferee-des-agents-ia/</link>
+      <guid>https://www.journaldunet.com/intelligence-artificielle/1560199-nous-voulons-que-leboncoin-devienne-la-plateforme-preferee-des-agents-ia/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:52:08 +0000</pubDate>
+      <description>Leboncoin s'intègre désormais dans les assistants IA d'OpenAI et de Meta grâce à un serveur MCP. Cette mise en place permet aux agents conversationnels d'exploiter les millions d'annonces de la plateforme.
+
+★★★★☆ · Journal du Net (IA)</description>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Gemini Transcribe 1 and Transcribe Live 1</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</link>
+      <guid>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google a lance deux nouveaux modeles de transcription audio nommes Gemini Transcribe 1 et Transcribe Live 1. Ces outils sont concus pour traiter des enregistrements longs ou permettre des interactions vocales en temps reel.
+
+★★★★☆ · TLDR AI</description>
+      <category>Audio &amp; voix</category>
+      <category>Agents IA</category>
+    </item>
+    <item>
+      <title>On a Second-Order Bitter Lesson, Gemini 4 Neon, and the Inklings of RSI</title>
+      <link>https://divagr.com/blog/on-a-second-order-bitter-lesson-gemini-4-neon-and-the-inklings-of-rsi</link>
+      <guid>https://divagr.com/blog/on-a-second-order-bitter-lesson-gemini-4-neon-and-the-inklings-of-rsi</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>L'article évoque le modèle Gemini 4 Neon et son aptitude naissante à l'auto-amélioration récursive. Il analyse sa capacité à identifier ses lacunes et à optimiser son propre apprentissage par la pratique.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Recherche</category>
+    </item>
+    <item>
+      <title>Introducing the browser in the Agent API</title>
+      <link>https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api</link>
+      <guid>https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Perplexity a ajoute un outil de navigation web a son API d'agents, permettant d'executer des actions comme des soumissions de formulaires dans un environnement Chromium. Cette fonctionnalite offre une vue textuelle structuree des pages web pour ameliorer l'extraction de donnees et l'interaction des scripts.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Qwen-SVG</title>
+      <link>https://github.com/QwenLM/Qwen-SVG</link>
+      <guid>https://github.com/QwenLM/Qwen-SVG</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Qwen-SVG est un modèle multimodal capable de générer du texte, de la vision et de l'audio en utilisant une représentation unifiée sous forme de code structuré. Cette approche permet de transformer des signaux continus en code exécutable et modifiable directement.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Open source</category>
+      <category>Recherche</category>
+    </item>
+    <item>
+      <title>The Open Data Behind Nemotron Models</title>
+      <link>https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</link>
+      <guid>https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Nvidia a publié sur Hugging Face 72 jeux de données d'entraînement utilisés pour ses modèles Nemotron 3 et 3.5. Cette initiative offre une transparence accrue sur les données de pré-entraînement de ces IA.
+
+★★★★☆ · TLDR AI</description>
+      <category>Open source</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Inside Lovable: Engineering the $13B Vibe Coding Machine — A Latent Space × Syntax.fm Special</title>
+      <link>https://latent.space/p/lovable/</link>
+      <guid>https://latent.space/p/lovable/</guid>
+      <pubDate>Thu, 10 Dec 2026 21:51:50 +0000</pubDate>
+      <description>Cet article explore le fonctionnement technique de Lovable, une plateforme de "vibe coding" basée sur des agents de programmation. Il discute de la gestion et de la validation de multiples solutions générées par l'IA pour le développement logiciel.
+
+★★★★☆ · Latent Space</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>WSP-Harness aide une IA à corriger un autre modèle en réécrivant directement ses poids</title>
+      <link>https://www.actuia.com/actualite/wsp-harness-aide-une-ia-a-corriger-un-autre-modele-en-reecrivant-directement-ses-poids/</link>
+      <guid>https://www.actuia.com/actualite/wsp-harness-aide-une-ia-a-corriger-un-autre-modele-en-reecrivant-directement-ses-poids/</guid>
+      <pubDate>Thu, 10 Dec 2026 20:16:33 +0000</pubDate>
+      <description>WSP-Harness est un outil open source permettant à un agent IA de corriger un autre modèle en modifiant directement ses poids sans réentraînement. Cette technique améliore significativement les performances des petits modèles sur divers benchmarks et tâches textuelles.
+
+★★★★☆ · ActuIA</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>The State of AI Usage in 2026</title>
+      <link>https://llmgateway.io/blog/state-of-ai-usage-2026</link>
+      <guid>https://llmgateway.io/blog/state-of-ai-usage-2026</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>L'utilisation des modèles d'IA en 2026 montre une domination des modèles ouverts et des agents de code. La majorité des tokens proviennent désormais de lectures en cache.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>recall-eval: Can an Agent's Memory Find the Answer?</title>
+      <link>https://huggingface.co/blog/recall-eval</link>
+      <guid>https://huggingface.co/blog/recall-eval</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Recall-eval est un benchmark de Hugging Face conçu pour évaluer la capacité des outils de mémoire des agents de codage à retrouver des réponses. Il contient 676 questions ainsi qu'un système de notation et un outil de base.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>MiniMax Code</title>
+      <link>https://github.com/MiniMax-AI/minimax-code#technical-report?utm_source=tldrai</link>
+      <guid>https://github.com/MiniMax-AI/minimax-code#technical-report?utm_source=tldrai</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+      <description>MiniMax Code est un agent de codage open-source doté d'une interface en terminal et d'une exécution locale. Il utilise un modèle d'efficacité à trois couches pour réduire la consommation de jetons tout en maintenant des performances élevées.
+
+★★★★★ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Gemini Agent : la riposte de Google à Claude et ChatGPT dans l'entreprise</title>
+      <link>https://www.journaldunet.com/intelligence-artificielle/1560059-gemini-agent-la-riposte-de-google-a-claude-et-chatgpt-dans-l-entreprise/</link>
+      <guid>https://www.journaldunet.com/intelligence-artificielle/1560059-gemini-agent-la-riposte-de-google-a-claude-et-chatgpt-dans-l-entreprise/</guid>
+      <pubDate>Wed, 09 Dec 2026 14:30:04 +0000</pubDate>
+      <description>Google lance Gemini Agent dans Workspace, introduisant des agents spécialisés pour assister les équipes en entreprise. Cette nouveauté positionne Google face aux solutions concurrentes d'OpenAI et Anthropic.
+
+★★★★☆ · Journal du Net (IA)</description>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Agents IA : le vrai chantier, c'est la mémoire qu'on leur donne</title>
+      <link>https://www.journaldunet.com/intelligence-artificielle/1559983-agents-ia-le-vrai-chantier-c-est-la-memoire-qu-on-leur-donne/</link>
+      <guid>https://www.journaldunet.com/intelligence-artificielle/1559983-agents-ia-le-vrai-chantier-c-est-la-memoire-qu-on-leur-donne/</guid>
+      <pubDate>Wed, 09 Dec 2026 10:37:30 +0000</pubDate>
+      <description>Cet article analyse l'importance cruciale de la gestion de la mémoire pour les agents IA. Il démontre que la contextualisation et l'historisation des données priment sur le choix du modèle brut.
+
+★★★★☆ · Journal du Net (IA)</description>
+      <category>Agents IA</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Muse Ember 1.1</title>
+      <link>https://research.meta.ai/blog/muse-ember-1-1</link>
+      <guid>https://research.meta.ai/blog/muse-ember-1-1</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Meta a publié Muse Ember 1.1, une mise à jour de son petit modèle multimodal conçu pour le codage et les agents. Il surpasse certains concurrents sur l'Artificial Analysis Intelligence Index.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>State of AI 2026</title>
+      <link>https://openrouter.ai/state-of-ai/2026</link>
+      <guid>https://openrouter.ai/state-of-ai/2026</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>OpenRouter a publié un rapport sur l'utilisation des modèles d'IA sur sa plateforme. Il analyse la croissance des tokens, le trafic des agents et l'essor des modèles open-weight.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Hermes Agent</title>
+      <link>https://github.com/NousResearch/hermes-agent</link>
+      <guid>https://github.com/NousResearch/hermes-agent</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hermes Agent est un outil permettant d'exécuter des agents IA autonomes dotés d'une mémoire persistante, de compétences réutilisables et d'intégrations de messagerie multi-plateforme. Il facilite le développement et le déploiement d'agents intelligents connectés à divers canaux de communication.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Workload Authorization Grant: an open standard for secure agent access</title>
+      <link>https://claude.com/resources/articles/workload-authorization-grant</link>
+      <guid>https://claude.com/resources/articles/workload-authorization-grant</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Workload Authorization Grant (WAG) est un nouveau standard ouvert basé sur OAuth, co-créé par de grands acteurs comme Anthropic et OpenAI. Il permet une gestion sécurisée et granulaire des accès pour les agents IA sans utiliser de clés partagées.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Sécurité</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Introducing Ringleader: Run, Track, and Share Your AI Coding Agents in One App</title>
+      <link>https://ringleader.dev/blog/introducing-ringleader/</link>
+      <guid>https://ringleader.dev/blog/introducing-ringleader/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Ringleader lance une application permettant aux developpeurs d'executer, suivre et partager des agents de codage IA comme Claude Code et Codex. Cette plateforme facilite la collaboration autour des outils de developpement automatises.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+      <category>Agents IA</category>
+    </item>
+    <item>
+      <title>Building Persistent Agents</title>
+      <link>https://www.langchain.com/blog/building-persistent-agents</link>
+      <guid>https://www.langchain.com/blog/building-persistent-agents</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Ce livre blanc analyse l'évolution vers l'architecture des agents IA persistants et leurs caractéristiques clés. Il explique également comment des outils comme LangSmith aident à les concevoir et les superviser.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Introducing Theta</title>
+      <link>https://weightspacelabs.ai/theta/</link>
+      <guid>https://weightspacelabs.ai/theta/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Theta est un nouveau modèle de fondation entraîné directement sur les poids des réseaux de neurones. Cette approche innovante permet d'analyser et de manipuler le fonctionnement interne des intelligences artificielles.
+
+★★★★☆ · TLDR AI</description>
+      <category>Recherche</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>☕️ OpenAI, Microsoft, NVIDIA et Notion veulent rendre le contexte des agents interopérable</title>
+      <link>https://next.ink/brief-article/openai-microsoft-nvidia-et-notion-veulent-rendre-le-contexte-des-agents-interoperable/</link>
+      <guid>https://next.ink/brief-article/openai-microsoft-nvidia-et-notion-veulent-rendre-le-contexte-des-agents-interoperable/</guid>
+      <pubDate>Tue, 08 Dec 2026 16:32:00 +0000</pubDate>
+      <description>OpenAI, Microsoft, NVIDIA et Notion se unissent pour rendre le contexte des agents IA interopérable. Cette initiative vise à permettre aux utilisateurs de transférer facilement leurs données et préférences d'un outil à un autre.
+
+★★★★☆ · Next</description>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>⚡️ The State of Agentic Commerce — Jan Čurn, CEO of Apify</title>
+      <link>https://latent.space/p/apify/</link>
+      <guid>https://latent.space/p/apify/</guid>
+      <pubDate>Tue, 08 Dec 2026 16:00:00 +0000</pubDate>
+      <description>Cet article aborde l'essor du commerce agentique et la manière dont les agents IA effectuent des transactions autonomes, comme l'achat d'appels API. Il explore les défis économiques et techniques de ces systèmes autonomes.
+
+★★★★☆ · Latent Space</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Comment Next teste les IA qui génèrent du code : scripts, Rust piégé, assembleur, debug…</title>
+      <link>https://next.ink/272438/comment-next-teste-les-ia-qui-generent-du-code-script-rust-piege-assembleur-debug/</link>
+      <guid>https://next.ink/272438/comment-next-teste-les-ia-qui-generent-du-code-script-rust-piege-assembleur-debug/</guid>
+      <pubDate>Tue, 08 Dec 2026 14:44:33 +0000</pubDate>
+      <description>L'article explique les méthodes rigoureuses pour tester et comparer les modèles d'IA génératives de code. Il aborde l'utilisation de scripts, de code piégé en Rust et d'assembleur pour évaluer leur fiabilité.
+
+★★★★☆ · Next</description>
+      <category>Outils dev</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Copilot Code : Microsoft souhaite que les utilisateurs créent leurs propres applications</title>
+      <link>https://next.ink/272787/copilot-code-microsoft-souhaite-que-les-utilisateurs-creent-leurs-propres-applications/</link>
+      <guid>https://next.ink/272787/copilot-code-microsoft-souhaite-que-les-utilisateurs-creent-leurs-propres-applications/</guid>
+      <pubDate>Tue, 08 Dec 2026 10:12:00 +0000</pubDate>
+      <description>Microsoft lance Copilot Code pour permettre aux utilisateurs de créer facilement des applications personnalisées grâce à l'IA générative. Cette fonctionnalité est actuellement en phase de test aux États-Unis et au Canada pour les membres du programme Windows Insider.
+
+★★★★☆ · Next</description>
+      <category>Outils dev</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Avec Greenlight, AWS a-t-il résolu le plus gros problème des agents IA ?</title>
+      <link>https://www.journaldunet.com/intelligence-artificielle/1559947-avec-greenlight-aws-a-t-il-resolu-le-plus-gros-probleme-des-agents-ia/</link>
+      <guid>https://www.journaldunet.com/intelligence-artificielle/1559947-avec-greenlight-aws-a-t-il-resolu-le-plus-gros-probleme-des-agents-ia/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:41:21 +0000</pubDate>
+      <description>AWS a présenté Greenlight, un outil de gouvernance pour agents IA qui traduit les règles métier en politiques formelles pour bloquer les actions non conformes. Ce plugin s'intègre directement dans des assistants de développement comme Claude Code, Codex ou Kiro.
+
+★★★★☆ · Journal du Net (IA)</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+      <category>Sécurité</category>
+    </item>
+    <item>
+      <title>La Silicon Valley et le chômage des cols blancs</title>
+      <link>https://www.journaldunet.com/intelligence-artificielle/1559937-la-silicon-valley-et-le-chomage-des-cols-blancs/</link>
+      <guid>https://www.journaldunet.com/intelligence-artificielle/1559937-la-silicon-valley-et-le-chomage-des-cols-blancs/</guid>
+      <pubDate>Tue, 08 Dec 2026 09:11:45 +0000</pubDate>
+      <description>Les entreprises de la Silicon Valley adaptent leurs logiciels pour répondre à une nouvelle clientèle entièrement composée d'agents IA. Cette évolution transforme le marché des outils informatiques et modifie le rôle des utilisateurs traditionnels.
+
+★★★★☆ · Journal du Net (IA)</description>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Microsoft ouvre Copilot Code aux testeurs Windows aux États-Unis et au Canada</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/microsoft-ouvre-copilot-code-aux-testeurs-windows-aux-etats-unis-et-au-canada</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/microsoft-ouvre-copilot-code-aux-testeurs-windows-aux-etats-unis-et-au-canada</guid>
+      <pubDate>Tue, 08 Dec 2026 07:45:00 +0000</pubDate>
+      <description>Microsoft propose une version préliminaire de Copilot Code aux testeurs Windows aux États-Unis et au Canada. Cet outil permet de générer des applications et des scripts grâce au langage naturel en utilisant des modèles d'OpenAI et d'Anthropic.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Outils dev</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>OpenAI routes some Codex users to GPT 6.3 Astra</title>
+      <link>https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/</link>
+      <guid>https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>OpenAI teste discrètement un nouveau modèle d'intelligence artificielle nommé Astra Next auprès de certains utilisateurs de Codex. Ce modèle se montre beaucoup plus rapide et efficace en termes de tokens que ses prédécesseurs.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Grok Build Launches Multiplayer Agents</title>
+      <link>https://cursor.com/changelog/multiplayer-slack</link>
+      <guid>https://cursor.com/changelog/multiplayer-slack</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 +0000</pubDate>
+      <description>L'outil Grok Build (anciennement Cursor) rend ses agents cloud collaboratifs par défaut. Les équipes peuvent interagir avec l'agent via des outils comme Slack, GitHub et Jira pour ajouter du contexte.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+  </channel>
+</rss>
