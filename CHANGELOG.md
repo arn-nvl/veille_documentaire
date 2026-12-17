@@ -14,6 +14,11 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ### Ajouté
 
+- **Bouton « Mettre à jour maintenant »** sur le site et **relais Cloudflare** (`relais/`) : n'importe
+  quel visiteur peut lancer la veille, au plus une fois par 30 minutes, sans que le jeton GitHub soit
+  dans la page. Le relais lance aussi la veille à l'heure exacte (6h07, 7h07 et 17h07 UTC en semaine),
+  car GitHub saute ou retarde ses propres lancements. Déployé par `.github/workflows/relais.yml`.
+
 - **Filtres à choix multiples et tri** sur le site : sources, notes et tags se cochent à plusieurs (un
   article doit avoir au moins une valeur cochée dans chaque groupe, et passer tous les groupes). Six tris :
   plus récents, plus anciens, mieux notés, moins bien notés, source (A → Z), titre (A → Z). Les choix sont

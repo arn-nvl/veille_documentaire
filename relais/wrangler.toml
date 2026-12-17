@@ -1,0 +1,12 @@
+# Relais Cloudflare : voir worker.mjs et le README (section « Bouton Mettre à jour »).
+# Déployé par .github/workflows/relais.yml à chaque changement de ce dossier.
+name = "veille-relais"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+# Lancements programmés, en UTC, du lundi au vendredi (mêmes horaires que veille.yml).
+# Jours en toutes lettres : chez Cloudflare, 1 = dimanche (et non lundi comme chez GitHub).
+#   6h07 et 7h07 UTC : l'un des deux tombe à 8h à Paris, en hiver comme en été ;
+#   17h07 UTC : 18h07 à Paris en hiver (19h07 en été).
+[triggers]
+crons = ["7 6,7,17 * * mon-fri"]

@@ -12,6 +12,9 @@
 
 const NOMBRE_PAR_PAGE = 30;   // articles affichés avant "Afficher plus"
 const UN_JOUR = 24 * 60 * 60 * 1000;  // un jour en millisecondes
+// Relais Cloudflare qui lance la veille (dossier relais/). Vide = bouton "Mettre à jour" caché.
+// Si l'adresse change, la changer aussi dans la Content-Security-Policy de index.html (connect-src).
+const RELAIS = "https://veille-relais.arnaud-navellou.workers.dev";
 
 // ---------- Éléments de la page ----------
 
@@ -560,6 +563,29 @@ boutonEffacer.addEventListener("click", () => {
     afficher();
     champRecherche.focus();
 });
+
+// Bouton "Mettre à jour" : demande au relais de lancer la veille sur GitHub
+async function demanderMiseAJour(bouton, message) {
+    bouton.disabled = true;
+    message.textContent = "Lancement...";
+    try {
+        const reponse = await fetch(`${RELAIS}/lancer`, { method: "POST" });
+        const donnees = await reponse.json();
+        message.textContent = typeof donnees.message === "string"
+            ? donnees.message : "Réponse inattendue du relais.";
+    } catch (erreur) {
+        message.textContent = "Le relais ne répond pas, réessaie plus tard.";
+    }
+    // Le relais refuse de toute façon plus d'un lancement par 30 minutes
+    setTimeout(() => { bouton.disabled = false; }, 60 * 1000);
+}
+
+if (RELAIS) {
+    const boutonMaj = document.getElementById("bouton-maj");
+    const messageMaj = document.getElementById("message-maj");
+    document.getElementById("zone-maj").hidden = false;
+    boutonMaj.addEventListener("click", () => demanderMiseAJour(boutonMaj, messageMaj));
+}
 
 // Raccourcis clavier : "/" pour aller dans la recherche, "Échap" pour l'effacer
 document.addEventListener("keydown", evenement => {

@@ -6,7 +6,7 @@
     <!-- Content-Security-Policy : la page ne charge que des fichiers du site lui-même
          (pas de script écrit dans le HTML, pas de ressource venue d'ailleurs).
          Si un titre d'article piégé passait un jour dans la page, il ne pourrait rien exécuter. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://veille-relais.arnaud-navellou.workers.dev; base-uri 'none'; form-action 'none'">
     <title>Veille IA</title>
     <meta name="description" content="L'actualité de l'intelligence artificielle, collectée chaque jour, résumée et notée par une IA.">
     <link rel="stylesheet" href="style.css">
@@ -41,6 +41,11 @@
             <p class="intro-texte">
                 Les articles de mes sources, collectés chaque jour, résumés en français et notés par une IA.
                 <span id="infos-maj" class="infos-maj"></span>
+            </p>
+            <!-- Affiché seulement si le relais est configuré (RELAIS dans app.js) -->
+            <p id="zone-maj" class="zone-maj" hidden>
+                <button type="button" id="bouton-maj" class="bouton-maj">↻ Mettre à jour maintenant</button>
+                <span id="message-maj" class="message-maj" role="status"></span>
             </p>
         </section>
 

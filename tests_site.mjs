@@ -250,3 +250,44 @@ test("la période se combine avec les autres critères", () => {
     });
     assert.deepEqual(titres(resultat), ["Bêta"]);
 });
+
+// ---------- Bouton "Mettre à jour" et relais Cloudflare ----------
+
+test("le bouton affiche le message du relais puis se réactive", async () => {
+    const app = chargerApp();
+    let appel = null;
+    app.fetch = (adresse, options) => {
+        appel = [adresse, options.method];
+        return Promise.resolve({ json: () => Promise.resolve({ ok: true, message: "Mise à jour lancée" }) });
+    };
+    let rappel = null;
+    app.setTimeout = fonction => { rappel = fonction; };
+    const bouton = fauxElement("button");
+    const message = fauxElement("span");
+    await app.demanderMiseAJour(bouton, message);
+    assert.equal(appel[0], "https://veille-relais.arnaud-navellou.workers.dev/lancer");
+    assert.equal(appel[1], "POST");
+    assert.equal(message.textContent, "Mise à jour lancée");
+    assert.equal(bouton.disabled, true);
+    rappel();
+    assert.equal(bouton.disabled, false);
+});
+
+test("le bouton gère un relais injoignable", async () => {
+    const app = chargerApp();
+    app.setTimeout = () => {};
+    const message = fauxElement("span");
+    await app.demanderMiseAJour(fauxElement("button"), message);
+    assert.match(message.textContent, /ne répond pas/);
+});
+
+test("le relais refuse un lancement en cours ou trop récent", async () => {
+    const { refusLancement } = await import("./relais/worker.mjs");
+    const maintenant = Date.parse("2026-12-17T10:00:00Z");
+    assert.equal(refusLancement(null, maintenant), null);
+    assert.match(refusLancement({ status: "in_progress", created_at: "2026-12-17T09:00:00Z" }, maintenant),
+        /déjà en cours/);
+    assert.match(refusLancement({ status: "completed", created_at: "2026-12-17T09:50:00Z" }, maintenant),
+        /il y a 10 min\. Réessaie dans 20 min/);
+    assert.equal(refusLancement({ status: "completed", created_at: "2026-12-17T09:29:00Z" }, maintenant), null);
+});
