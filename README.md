@@ -78,7 +78,7 @@ sur **Cloudflare Workers** (dossier `relais/`) règle ça :
 
 Le site étant public, il ne peut pas contenir de jeton GitHub : c'est le relais qui le garde en secret.
 Le relais est déployé par `.github/workflows/relais.yml` à chaque changement du dossier `relais/`.
-Le bouton reste caché tant que l'adresse du relais n'est pas renseignée dans `docs/app.js` (`RELAIS`)
+Adresse du relais : `https://veille-relais.arnaud-navellou.workers.dev`. Si elle change, la changer dans `docs/app.js` (`RELAIS`)
 et dans la Content-Security-Policy de `docs/index.html` (`connect-src`).
 
 ## Comment c'est construit

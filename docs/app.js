@@ -14,7 +14,7 @@ const NOMBRE_PAR_PAGE = 30;   // articles affichés avant "Afficher plus"
 const UN_JOUR = 24 * 60 * 60 * 1000;  // un jour en millisecondes
 // Relais Cloudflare qui lance la veille (dossier relais/). Vide = bouton "Mettre à jour" caché.
 // Si l'adresse change, la changer aussi dans la Content-Security-Policy de index.html (connect-src).
-const RELAIS = "";
+const RELAIS = "https://veille-relais.arnaud-navellou.workers.dev";
 
 // ---------- Éléments de la page ----------
 

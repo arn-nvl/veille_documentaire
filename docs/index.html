@@ -6,7 +6,7 @@
     <!-- Content-Security-Policy : la page ne charge que des fichiers du site lui-même
          (pas de script écrit dans le HTML, pas de ressource venue d'ailleurs).
          Si un titre d'article piégé passait un jour dans la page, il ne pourrait rien exécuter. -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://veille-relais.arnaud-navellou.workers.dev; base-uri 'none'; form-action 'none'">
     <title>Veille IA</title>
     <meta name="description" content="L'actualité de l'intelligence artificielle, collectée chaque jour, résumée et notée par une IA.">
     <link rel="stylesheet" href="style.css">
