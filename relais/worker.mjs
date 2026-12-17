@@ -9,15 +9,19 @@
 //    2. Lancements programmés (voir wrangler.toml) : Cloudflare les
 //       déclenche à l'heure, alors que GitHub saute ou retarde les siens.
 //
-//  Garde-fou : un seul lancement par DELAI_MINUTES. Le relais regarde le
-//  dernier lancement sur GitHub : pas besoin de stockage.
+//  Garde-fou du bouton : un seul lancement par créneau, heure de Paris :
+//    de 8h à 15h, puis de 15h au lendemain 8h. Les lancements du bouton
+//    portent le titre TITRE_BOUTON (run-name de veille.yml) : le relais
+//    les retrouve sur GitHub, sans stockage. Les lancements programmés
+//    ne comptent pas. Refus aussi si une veille tourne déjà.
 // =============================================================
 
 const DEPOT = "arn-nvl/veille_documentaire";
 const WORKFLOW = "veille.yml";
 const BRANCHE = "main";
 const SITE = "https://arn-nvl.github.io";
-const DELAI_MINUTES = 30;
+const TITRE_BOUTON = "Veille lancée depuis le site";  // = run-name de veille.yml
+const HEURES_CRENEAUX = [8, 15];  // début des créneaux, heure de Paris
 
 const API = `https://api.github.com/repos/${DEPOT}/actions/workflows/${WORKFLOW}`;
 
@@ -42,33 +46,82 @@ function repondre(statut, message) {
     });
 }
 
-// Dernier lancement de la veille, ou null.
-async function dernierLancement(env) {
-    const reponse = await fetch(`${API}/runs?per_page=1`, { headers: entetesGithub(env) });
-    if (!reponse.ok) throw new Error(`GitHub a répondu ${reponse.status}`);
-    const donnees = await reponse.json();
-    return donnees.workflow_runs?.[0] || null;
+// Décalage de Paris par rapport à UTC (en ms) à un instant donné : +1 h l'hiver, +2 h l'été.
+function decalageParis(instant) {
+    const morceaux = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Europe/Paris", hourCycle: "h23",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", second: "2-digit",
+    }).formatToParts(new Date(instant)).map(m => [m.type, Number(m.value)]));
+    const commeUTC = Date.UTC(morceaux.year, morceaux.month - 1, morceaux.day,
+        morceaux.hour, morceaux.minute, morceaux.second);
+    return commeUTC - Math.floor(instant / 1000) * 1000;
 }
 
-// Décide si un lancement est permis maintenant. Renvoie un message de refus, ou null.
-export function refusLancement(dernier, maintenant) {
-    if (!dernier) return null;
-    if (dernier.status !== "completed") {
+// Instant (ms) de l'heure `heure` à Paris, le jour de Paris de `jour` décalé de `deltaJours`.
+function heureDeParis(jour, deltaJours, heure) {
+    const local = new Date(jour + decalageParis(jour));  // champs UTC = heure de Paris
+    const approx = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(),
+        local.getUTCDate() + deltaJours, heure);
+    return approx - decalageParis(approx - decalageParis(approx));
+}
+
+// Créneau en cours : { debut, fin } en ms. 8h-15h, ou 15h-8h le lendemain (heure de Paris).
+export function creneau(maintenant) {
+    const [matin, apresMidi] = HEURES_CRENEAUX;
+    const heure = new Date(maintenant + decalageParis(maintenant)).getUTCHours();
+    if (heure >= matin && heure < apresMidi) {
+        return { debut: heureDeParis(maintenant, 0, matin), fin: heureDeParis(maintenant, 0, apresMidi) };
+    }
+    if (heure >= apresMidi) {
+        return { debut: heureDeParis(maintenant, 0, apresMidi), fin: heureDeParis(maintenant, 1, matin) };
+    }
+    return { debut: heureDeParis(maintenant, -1, apresMidi), fin: heureDeParis(maintenant, 0, matin) };
+}
+
+// "15h" ou "demain 8h", pour dire quand le bouton remarchera.
+function quand(fin, maintenant) {
+    const heure = new Date(fin + decalageParis(fin)).getUTCHours();
+    const memeJour = new Date(fin + decalageParis(fin)).getUTCDate()
+        === new Date(maintenant + decalageParis(maintenant)).getUTCDate();
+    return `${memeJour ? "" : "demain "}${heure}h`;
+}
+
+/**
+ * Décide si le bouton peut lancer la veille. Renvoie un message de refus, ou null.
+ *   enCours : une veille tourne ou attend déjà
+ *   lancements : lancements de la veille créés depuis le début du créneau
+ */
+export function refusLancement(enCours, lancements, maintenant) {
+    if (enCours) {
         return "Une mise à jour est déjà en cours. Recharge la page dans quelques minutes.";
     }
-    const minutes = (maintenant - Date.parse(dernier.created_at)) / 60000;
-    if (minutes < DELAI_MINUTES) {
-        const reste = Math.ceil(DELAI_MINUTES - minutes);
-        return `Mise à jour déjà faite il y a ${Math.floor(minutes)} min. Réessaie dans ${reste} min.`;
+    const { debut, fin } = creneau(maintenant);
+    const parLeBouton = lancements.filter(lancement => lancement.display_title === TITRE_BOUTON
+        && Date.parse(lancement.created_at) >= debut);
+    if (parLeBouton.length > 0) {
+        return `La mise à jour a déjà été demandée sur ce créneau. Prochaine possible à partir de ${quand(fin, maintenant)}.`;
     }
     return null;
 }
 
-async function lancer(env) {
+async function lireLancements(env, parametres) {
+    const reponse = await fetch(`${API}/runs?${parametres}`, { headers: entetesGithub(env) });
+    if (!reponse.ok) throw new Error(`GitHub a répondu ${reponse.status}`);
+    return (await reponse.json()).workflow_runs || [];
+}
+
+// Une veille tourne ou attend-elle déjà ?
+async function veilleEnCours(env) {
+    const [dernier] = await lireLancements(env, "per_page=1");
+    return Boolean(dernier && dernier.status !== "completed");
+}
+
+async function lancer(env, origine) {
     const reponse = await fetch(`${API}/dispatches`, {
         method: "POST",
         headers: { ...entetesGithub(env), "Content-Type": "application/json" },
-        body: JSON.stringify({ ref: BRANCHE }),
+        body: JSON.stringify({ ref: BRANCHE, inputs: { origine } }),
     });
     if (reponse.status !== 204) throw new Error(`GitHub a répondu ${reponse.status}`);
 }
@@ -91,9 +144,13 @@ export default {
             return repondre(404, "Adresse inconnue.");
         }
         try {
-            const refus = refusLancement(await dernierLancement(env), Date.now());
+            const maintenant = Date.now();
+            const depuis = new Date(creneau(maintenant).debut).toISOString().replace(/\.\d{3}Z$/, "Z");
+            const refus = refusLancement(await veilleEnCours(env),
+                await lireLancements(env, `event=workflow_dispatch&per_page=100&created=${encodeURIComponent(">=" + depuis)}`),
+                maintenant);
             if (refus) return repondre(429, refus);
-            await lancer(env);
+            await lancer(env, "bouton");
             return repondre(202, "Mise à jour lancée : recharge la page dans 5 à 10 minutes.");
         } catch (erreur) {
             console.error(erreur);
@@ -103,12 +160,11 @@ export default {
 
     // Les lancements programmés (crons de wrangler.toml)
     async scheduled(evenement, env) {
-        const dernier = await dernierLancement(env);
-        if (dernier && dernier.status !== "completed") {
+        if (await veilleEnCours(env)) {
             console.log("Veille déjà en cours : pas de nouveau lancement.");
             return;
         }
-        await lancer(env);
+        await lancer(env, "programme");
         console.log(`Veille lancée (cron ${evenement.cron}).`);
     },
 };

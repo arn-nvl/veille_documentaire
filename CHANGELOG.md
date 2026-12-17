@@ -9,6 +9,10 @@ section de sa version (voir `.github/workflows/release.yml`).
 
 ### Modifié
 
+- **Bouton « Mettre à jour maintenant » : une fois par créneau** (heure de Paris) au lieu d'une fois par
+  30 minutes : une fois entre 8h et 15h, puis une fois entre 15h et 8h le lendemain, pour éviter les
+  mises à jour inutiles. Les lancements du bouton s'appellent « Veille lancée depuis le site » dans
+  l'onglet Actions (nouvelle entrée `origine` de `veille.yml`).
 - **Veille du lundi au vendredi** : les lancements automatiques ne tournent plus le samedi et le
   dimanche. La collecte du lundi matin récupère les articles du week-end.
 

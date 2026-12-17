@@ -281,13 +281,41 @@ test("le bouton gère un relais injoignable", async () => {
     assert.match(message.textContent, /ne répond pas/);
 });
 
-test("le relais refuse un lancement en cours ou trop récent", async () => {
+test("le relais découpe la journée en créneaux 8h-15h et 15h-8h (heure de Paris)", async () => {
+    const { creneau } = await import("./relais/worker.mjs");
+    const iso = ms => new Date(ms).toISOString();
+    // Hiver (UTC+1) : 10h à Paris -> créneau 8h-15h
+    let c = creneau(Date.parse("2026-12-17T09:00:00Z"));
+    assert.deepEqual([iso(c.debut), iso(c.fin)], ["2026-12-17T07:00:00.000Z", "2026-12-17T14:00:00.000Z"]);
+    // 16h à Paris -> 15h-8h le lendemain
+    c = creneau(Date.parse("2026-12-17T15:00:00Z"));
+    assert.deepEqual([iso(c.debut), iso(c.fin)], ["2026-12-17T14:00:00.000Z", "2026-12-18T07:00:00.000Z"]);
+    // 6h à Paris -> créneau commencé la veille à 15h
+    c = creneau(Date.parse("2026-12-17T05:00:00Z"));
+    assert.deepEqual([iso(c.debut), iso(c.fin)], ["2026-12-16T14:00:00.000Z", "2026-12-17T07:00:00.000Z"]);
+    // Été (UTC+2) : 9h à Paris -> 8h-15h
+    c = creneau(Date.parse("2026-07-01T07:00:00Z"));
+    assert.deepEqual([iso(c.debut), iso(c.fin)], ["2026-07-01T06:00:00.000Z", "2026-07-01T13:00:00.000Z"]);
+    // Nuit du changement d'heure (29 mars 2026) : 1h30 UTC = 3h30 à Paris
+    c = creneau(Date.parse("2026-03-29T01:30:00Z"));
+    assert.deepEqual([iso(c.debut), iso(c.fin)], ["2026-03-28T14:00:00.000Z", "2026-03-29T06:00:00.000Z"]);
+});
+
+test("le bouton ne lance la veille qu'une fois par créneau", async () => {
     const { refusLancement } = await import("./relais/worker.mjs");
-    const maintenant = Date.parse("2026-12-17T10:00:00Z");
-    assert.equal(refusLancement(null, maintenant), null);
-    assert.match(refusLancement({ status: "in_progress", created_at: "2026-12-17T09:00:00Z" }, maintenant),
-        /déjà en cours/);
-    assert.match(refusLancement({ status: "completed", created_at: "2026-12-17T09:50:00Z" }, maintenant),
-        /il y a 10 min\. Réessaie dans 20 min/);
-    assert.equal(refusLancement({ status: "completed", created_at: "2026-12-17T09:29:00Z" }, maintenant), null);
+    const maintenant = Date.parse("2026-12-17T09:00:00Z");  // 10h à Paris
+    const bouton = date => ({ display_title: "Veille lancée depuis le site", created_at: date });
+    const programme = date => ({ display_title: "Veille automatique", created_at: date });
+    assert.equal(refusLancement(false, [], maintenant), null);
+    assert.match(refusLancement(true, [], maintenant), /déjà en cours/);
+    // Déjà lancé par le bouton à 8h30 -> refus jusqu'à 15h
+    assert.match(refusLancement(false, [bouton("2026-12-17T07:30:00Z")], maintenant),
+        /déjà été demandée.*à partir de 15h/);
+    // Les lancements programmés ne comptent pas
+    assert.equal(refusLancement(false, [programme("2026-12-17T07:07:00Z")], maintenant), null);
+    // Un lancement du créneau précédent (hier 20h) ne compte pas
+    assert.equal(refusLancement(false, [bouton("2026-12-16T19:00:00Z")], maintenant), null);
+    // L'après-midi : prochain créneau demain 8h
+    assert.match(refusLancement(false, [bouton("2026-12-17T14:30:00Z")], Date.parse("2026-12-17T20:00:00Z")),
+        /à partir de demain 8h/);
 });

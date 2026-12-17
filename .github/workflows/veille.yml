@@ -14,6 +14,9 @@
 # =============================================================
 
 name: Veille automatique
+# Titre de chaque lancement dans l'onglet Actions. Le relais Cloudflare s'en sert pour
+# retrouver les lancements faits par le bouton du site (un seul par créneau : voir relais/).
+run-name: ${{ inputs.origine == 'bouton' && 'Veille lancée depuis le site' || 'Veille automatique' }}
 
 on:
   # Le matin et le soir. L'heure est en UTC (temps universel), sans changement d'heure :
@@ -29,6 +32,13 @@ on:
     - cron: "7 6,7,8,9,17 * * 1-5"
   # Ajoute un bouton "Run workflow" pour lancer la veille à la main (démo)
   workflow_dispatch:
+    inputs:
+      origine:
+        description: "Qui lance la veille (le relais Cloudflare met « bouton » ou « programme »)"
+        required: false
+        default: manuel
+        type: choice
+        options: [manuel, bouton, programme]
 
 # Empêche deux veilles de tourner en même temps.
 # Les favoris ont leur propre groupe : dans un groupe partagé, GitHub ne garde

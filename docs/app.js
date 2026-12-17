@@ -576,7 +576,7 @@ async function demanderMiseAJour(bouton, message) {
     } catch (erreur) {
         message.textContent = "Le relais ne répond pas, réessaie plus tard.";
     }
-    // Le relais refuse de toute façon plus d'un lancement par 30 minutes
+    // Le relais refuse de toute façon plus d'un lancement par créneau (8h-15h, 15h-8h)
     setTimeout(() => { bouton.disabled = false; }, 60 * 1000);
 }
 

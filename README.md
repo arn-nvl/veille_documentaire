@@ -73,8 +73,10 @@ sur **Cloudflare Workers** (dossier `relais/`) règle ça :
 
 - il lance la veille à l'heure exacte (6h07, 7h07 et 17h07 UTC, du lundi au vendredi) ;
 - il fait marcher le bouton **« Mettre à jour maintenant »** du site : n'importe quel visiteur peut
-  lancer la veille, sans compte. Le relais refuse si une veille tourne déjà ou a été lancée il y a
-  moins de 30 minutes.
+  lancer la veille, sans compte, **une seule fois par créneau** (heure de Paris) : une fois entre 8h et
+  15h, puis une fois entre 15h et 8h le lendemain. Le relais refuse aussi si une veille tourne déjà.
+  Les lancements programmés ne comptent pas. Pour les reconnaître, le relais lance la veille avec
+  `origine: bouton`, et ces lancements s'appellent « Veille lancée depuis le site » dans l'onglet Actions.
 
 Le site étant public, il ne peut pas contenir de jeton GitHub : c'est le relais qui le garde en secret.
 Le relais est déployé par `.github/workflows/relais.yml` à chaque changement du dossier `relais/`.
