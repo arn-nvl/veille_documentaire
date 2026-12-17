@@ -265,7 +265,7 @@ test("le bouton affiche le message du relais puis se réactive", async () => {
     const bouton = fauxElement("button");
     const message = fauxElement("span");
     await app.demanderMiseAJour(bouton, message);
-    assert.equal(appel[0], "https://veille-relais.arnaud-navellou.workers.dev/lancer");
+    assert.equal(appel[0], "https://veille-relais.arnaud-navellou-940.workers.dev/lancer");
     assert.equal(appel[1], "POST");
     assert.equal(message.textContent, "Mise à jour lancée");
     assert.equal(bouton.disabled, true);
