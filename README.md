@@ -66,6 +66,21 @@ les articles publiés entre-temps.
 
 On peut aussi la lancer à la main : onglet Actions > « Veille automatique » > « Run workflow ».
 
+### Bouton « Mettre à jour maintenant » et relais Cloudflare
+
+GitHub saute ou retarde parfois de plusieurs heures ses lancements programmés. Un petit relais gratuit
+sur **Cloudflare Workers** (dossier `relais/`) règle ça :
+
+- il lance la veille à l'heure exacte (6h07, 7h07 et 17h07 UTC, du lundi au vendredi) ;
+- il fait marcher le bouton **« Mettre à jour maintenant »** du site : n'importe quel visiteur peut
+  lancer la veille, sans compte. Le relais refuse si une veille tourne déjà ou a été lancée il y a
+  moins de 30 minutes.
+
+Le site étant public, il ne peut pas contenir de jeton GitHub : c'est le relais qui le garde en secret.
+Le relais est déployé par `.github/workflows/relais.yml` à chaque changement du dossier `relais/`.
+Le bouton reste caché tant que l'adresse du relais n'est pas renseignée dans `docs/app.js` (`RELAIS`)
+et dans la Content-Security-Policy de `docs/index.html` (`connect-src`).
+
 ## Comment c'est construit
 
 ```mermaid
@@ -114,6 +129,8 @@ Actions. Sur le PC, elles vont dans des variables d'environnement.
 | `GEMINI_API_KEY` | clé de l'API Gemini (offre gratuite : rien n'est facturé sans compte de facturation lié) |
 | `MISTRAL_API_KEY` | facultatif : IA de secours s'il n'y a pas de clé Gemini |
 | `DISCORD_WEBHOOK_URL`, `DISCORD_BOT_TOKEN`, `DISCORD_WEBHOOK_FAVORIS` | facultatifs : alertes et favoris Discord |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | relais Cloudflare : jeton (modèle « Edit Cloudflare Workers ») et identifiant du compte |
+| `RELAIS_GITHUB_TOKEN` | relais Cloudflare : jeton GitHub fine-grained limité à ce dépôt, permission « Actions : Read and write » seulement |
 
 ## Tests
 

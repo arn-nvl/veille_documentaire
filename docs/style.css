@@ -108,6 +108,12 @@ a { color: var(--accent); }
 .intro-texte { color: var(--texte-doux); margin: 0; }
 .infos-maj { display: block; font-size: 0.9rem; margin-top: 4px; }
 
+/* Bouton "Mettre à jour maintenant" (relais Cloudflare) */
+.zone-maj { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; font-size: 0.9rem; }
+.bouton-maj { font: inherit; padding: 4px 12px; border: 1px solid var(--bordure); border-radius: 999px; background: var(--surface); color: inherit; cursor: pointer; }
+.bouton-maj:hover:not(:disabled) { border-color: var(--accent); }
+.bouton-maj:disabled { opacity: 0.6; cursor: default; }
+
 /* ---------- Recherche ---------- */
 
 .recherche { padding: 24px 0 8px; }
