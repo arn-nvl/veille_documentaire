@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Veille IA : les articles importants</title>
+    <link>https://arn-nvl.github.io/veille_documentaire/</link>
+    <description>Actualité de l'intelligence artificielle pour les développeurs, résumée et notée par une IA (articles notés 4 ou 5 sur 5).</description>
+    <language>fr</language>
+    <lastBuildDate>Fri, 18 Dec 2026 21:01:43 +0000</lastBuildDate>
+    <item>
+      <title>Google lance Gemini Helium, un modèle taillé pour les architectures multi-agents</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/google-lance-gemini-helium-un-modele-taille-pour-les-architectures-multi-agents</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/google-lance-gemini-helium-un-modele-taille-pour-les-architectures-multi-agents</guid>
+      <pubDate>Fri, 18 Dec 2026 17:38:02 +0000</pubDate>
+      <description>Google lance Gemini Helium, un modèle d'IA optimisé pour le développement logiciel et l'automatisation. Il se distingue par une consommation réduite de tokens et une meilleure coordination des architectures multi-agents.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Agents IA</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Comparatif géant d’une centaine d’IA pour coder en local : les petits modèles jusqu’à 5B</title>
+      <link>https://next.ink/268951/comparatif-geant-de-100-ia-pour-coder-en-local-on-debute-avec-les-modeles-jusqua-5b/</link>
+      <guid>https://next.ink/268951/comparatif-geant-de-100-ia-pour-coder-en-local-on-debute-avec-les-modeles-jusqua-5b/</guid>
+      <pubDate>Fri, 18 Dec 2026 16:24:37 +0000</pubDate>
+      <description>Ce comparatif technique évalue une centaine de petits modèles d'IA pour le code s'exécutant en local. Un protocole basé sur des exercices inédits est utilisé pour tester l'efficacité de ces modèles de moins de 5 milliards de paramètres.
+
+★★★★☆ · Next</description>
+      <category>LLM</category>
+      <category>Outils dev</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Mistral AI dévoile deux modèles d'intelligence artificielle à poids ouverts avec Nvidia</title>
+      <link>https://www.journaldunet.com/intelligence-artificielle/1560651-mistral-ai-devoile-deux-modeles-d-intelligence-artificielle-a-poids-ouverts-avec-nvidia/</link>
+      <guid>https://www.journaldunet.com/intelligence-artificielle/1560651-mistral-ai-devoile-deux-modeles-d-intelligence-artificielle-a-poids-ouverts-avec-nvidia/</guid>
+      <pubDate>Fri, 18 Dec 2026 08:33:00 +0000</pubDate>
+      <description>Mistral AI a dévoilé deux nouveaux modèles à poids ouverts, dont Mistral Nano 5 optimisé pour tourner sur un seul GPU. L'entreprise française rejoint également la coalition Nemotron lancée par Nvidia.
+
+★★★★☆ · Journal du Net (IA)</description>
+      <category>LLM</category>
+      <category>Open source</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Salesforce développe des agents IA capables d'améliorer ses propres modèles</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/salesforce-developpe-des-agents-ia-capables-d-ameliorer-ses-propres-modeles</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/salesforce-developpe-des-agents-ia-capables-d-ameliorer-ses-propres-modeles</guid>
+      <pubDate>Fri, 18 Dec 2026 08:30:00 +0000</pubDate>
+      <description>Salesforce développe des agents IA capables d'améliorer ses propres modèles de recherche et développement. L'entreprise renforce aussi la sécurité des communications entre agents et expérimente des fonctionnalités vocales et vidéo en temps réel.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+      <category>Sécurité</category>
+    </item>
+    <item>
+      <title>Mistral 5 Nano et Flash : Mistral AI s'attaque aux coûts d'inférence avec Nvidia</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/mistral-5-nano-et-flash-mistral-ai-s-attaque-aux-couts-d-inference-avec-nvidia</guid>
+      <pubDate>Fri, 18 Dec 2026 08:12:09 +0000</pubDate>
+      <description>Mistral AI a lance Mistral 5 Nano et Flash, deux nouveaux modeles de cinquieme generation developpes avec Nvidia et disponibles en poids ouverts. Ces modeles visent a reduire significativement les couts d'inference, notamment pour les taches de programmation en entreprise.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>LLM</category>
+      <category>Open source</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Avec NemoChonks, Mistral veut rivaliser avec les champions chinois de l’IA ouverte</title>
+      <link>https://next.ink/274692/avec-nemochonks-mistral-veut-rivaliser-avec-les-champions-chinois-de-lia-ouverte/</link>
+      <guid>https://next.ink/274692/avec-nemochonks-mistral-veut-rivaliser-avec-les-champions-chinois-de-lia-ouverte/</guid>
+      <pubDate>Fri, 18 Dec 2026 05:53:00 +0000</pubDate>
+      <description>Mistral lance Mistral 5 Nano et Mistral 5 Flash, des modèles d'intelligence artificielle à poids ouverts baptisés NemoChonks. Ces nouveautés visent à concurrencer directement les modèles ouverts chinois les plus performants du marché.
+
+★★★★☆ · Next</description>
+      <category>Open source</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads</title>
+      <link>https://latent.space/p/ainews-claude-conjectures/</link>
+      <guid>https://latent.space/p/ainews-claude-conjectures/</guid>
+      <pubDate>Fri, 18 Dec 2026 03:39:31 +0000</pubDate>
+      <description>Anthropic annonce Claude Conjectures, un projet doté de 100 millions de dollars pour tester des hypothèses générées par IA. L'article offre également un aperçu de leur prochain modèle non publié, le Model 7.
+
+★★★★☆ · Latent Space</description>
+      <category>LLM</category>
+      <category>Recherche</category>
+    </item>
+    <item>
+      <title>Mistral 5. Nano and Flash</title>
+      <link>https://mistral.ai/news/mistral-5/</link>
+      <guid>https://mistral.ai/news/mistral-5/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Mistral a publié des aperçus de ses nouveaux modèles open-weight Mistral 5 Nano et Mistral 5 Flash, développés en partenariat avec Nvidia. Le modèle Flash offre de bonnes performances pour un coût réduit par million de jetons.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Open source</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Neon vs Opus: we measured what benchmarks can't tell you</title>
+      <link>https://devin.ai/blog/neon-vs-opus</link>
+      <guid>https://devin.ai/blog/neon-vs-opus</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Une comparaison entre les modèles Gemini 4 Neon et Opus 5.5 intégrés à l'agent Devin montre que Neon offre une meilleure expérience utilisateur et une communication supérieure malgré des scores similaires. Cette étude souligne l'importance de l'ergonomie et de la gestion des tâches pour les workflows asynchrones.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>LLM</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>Perplexity for Engineering</title>
+      <link>https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering</link>
+      <guid>https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Perplexity a lance Perplexity for Engineering, un agent de codage capable de travailler sur des machines locales, des serveurs distants et dans le cloud. Cet outil aide les developpeurs a automatiser des taches directement dans leur environnement de travail.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>SmolSwarm: learning to collaborate through self-distillation</title>
+      <link>https://huggingface.co/blog/smolswarm</link>
+      <guid>https://huggingface.co/blog/smolswarm</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+      <description>SmolSwarm est une méthode open source de Hugging Face permettant d'entraîner des agents IA à collaborer via un tableau de messages partagé. Le modèle Qwen3.5-9B est ainsi affiné sur ses propres transcriptions de travail d'équipe réussi.
+
+★★★★☆ · TLDR AI</description>
+      <category>Agents IA</category>
+      <category>Open source</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Cohere lance North Code, une plateforme de développement assisté par IA sous contrôle des entreprises</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/cohere-lance-north-code-une-plateforme-de-developpement-assiste-par-ia-sous-controle-des-entreprises</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/cohere-lance-north-code-une-plateforme-de-developpement-assiste-par-ia-sous-controle-des-entreprises</guid>
+      <pubDate>Thu, 17 Dec 2026 15:43:58 +0000</pubDate>
+      <description>Cohere lance North Code, une plateforme de développement assisté par IA conçue pour les grandes entreprises. Elle met l'accent sur la gouvernance, la sécurité des données et le choix des modèles pour les environnements sensibles.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Outils dev</category>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Top 5 AI Software Development Trends of 2026</title>
+      <link>https://latent.space/p/top-5-ai-dev-trends-2026/</link>
+      <guid>https://latent.space/p/top-5-ai-dev-trends-2026/</guid>
+      <pubDate>Thu, 17 Dec 2026 15:00:00 +0000</pubDate>
+      <description>Cet article explore les principales tendances du développement logiciel en IA pour 2026. Il aborde des concepts clés comme les agents autonomes et l'évolution des modèles économiques.
+
+★★★★☆ · Latent Space</description>
+      <category>Outils dev</category>
+      <category>Agents IA</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Perplexity dévoile Hydra 1 Flash, un modèle ouvert conçu pour la recherche web multi-agents</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/perplexity-devoile-hydra-1-flash-un-modele-ouvert-concu-pour-la-recherche-web-multi-agents</guid>
+      <pubDate>Thu, 17 Dec 2026 14:29:58 +0000</pubDate>
+      <description>Perplexity lance Hydra 1 Flash, un grand modèle à poids ouverts de 321 milliards de paramètres. Il est spécifiquement conçu pour propulser des agents de recherche web multi-agents et croiser de multiples sources.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Replit rachète Cline pour renforcer son offre de développement logiciel avec l'IA</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/replit-rachete-cline-pour-renforcer-son-offre-de-developpement-logiciel-avec-l-ia</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/replit-rachete-cline-pour-renforcer-son-offre-de-developpement-logiciel-avec-l-ia</guid>
+      <pubDate>Thu, 17 Dec 2026 10:49:26 +0000</pubDate>
+      <description>Replit annonce l'acquisition de Cline, un agent de programmation open source. Cette opération vise à renforcer les capacités de déploiement d'agents IA pour les entreprises sur des infrastructures locales.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Google Cloud balise le passage en production des agents IA multimodaux</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/google-cloud-balise-le-passage-en-production-des-agents-ia-multimodaux</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/google-cloud-balise-le-passage-en-production-des-agents-ia-multimodaux</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Google Cloud propose une architecture de référence pour industrialiser le déploiement d'agents vocaux et vidéo en temps réel grâce à Gemini. Cette solution aide les développeurs à gérer la latence, la sécurité, l'orchestration et les coûts des applications multimodales.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Agents IA</category>
+      <category>LLM</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>Gemini Titanium</title>
+      <link>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</link>
+      <guid>https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Google a introduit Gemini Titanium, un modèle de cybersécurité frontalier conçu pour la cyberdéfense. Lors de tests sur le code de Chrome, il a découvert cinq fois plus de vulnérabilités vérifiées que les modèles concurrents de sa catégorie.
+
+★★★★☆ · TLDR AI</description>
+      <category>Sécurité</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>SGLang-Omni</title>
+      <link>https://sgl-project.github.io/sglang-omni/</link>
+      <guid>https://sgl-project.github.io/sglang-omni/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>SGLang-Omni est un serveur de modèles compatible avec l'API OpenAI permettant de gérer la transcription audio, la synthèse vocale et les entrées multimodales. Il prend en charge le streaming en temps réel et s'adapte à de nombreuses architectures matérielles.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+      <category>Audio &amp; voix</category>
+      <category>Image &amp; vidéo</category>
+    </item>
+    <item>
+      <title>tokenizers v1.0.0: Faster. Correct. Everywhere</title>
+      <link>https://huggingface.co/blog/tokenizers-v1-release</link>
+      <guid>https://huggingface.co/blog/tokenizers-v1-release</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Hugging Face a publié la version 1.0 de sa bibliothèque tokenizers, offrant des performances multipliées par 50. Elle garantit une compatibilité quasi-totale avec les anciens identifiants tout en s'étendant à WebAssembly pour les navigateurs.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Rethinking Claude Code best practices</title>
+      <link>https://claude.dev/blog/rethinking-claude-code-best-practices/</link>
+      <guid>https://claude.dev/blog/rethinking-claude-code-best-practices/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+      <description>L'article analyse l'évolution des bonnes pratiques pour l'outil Claude Code. Il montre que l'efficacité repose désormais davantage sur la configuration initiale que sur la rédaction des prompts.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>LookAtMyQuant fait tenir un modèle de 35 milliards de paramètres dans 12 Go de mémoire</title>
+      <link>https://www.actuia.com/actualite/lookatmyquant-fait-tenir-un-modele-de-35-milliards-de-parametres-dans-12-go-de-memoire/</link>
+      <guid>https://www.actuia.com/actualite/lookatmyquant-fait-tenir-un-modele-de-35-milliards-de-parametres-dans-12-go-de-memoire/</guid>
+      <pubDate>Wed, 16 Dec 2026 15:37:00 +0000</pubDate>
+      <description>LookAtMyQuant est une technique de compression intelligente qui permet de faire fonctionner un modèle de 35 milliards de paramètres dans seulement 12 Go de mémoire. Cette méthode répartit les bits selon les besoins de chaque composant du modèle sans nécessiter de réentraînement.
+
+★★★★☆ · ActuIA</description>
+      <category>LLM</category>
+      <category>Open source</category>
+      <category>Matériel &amp; GPU</category>
+    </item>
+    <item>
+      <title>GPT-6.3 Astra devine les codes des iPhone et reconstitue les documents déchiquetés</title>
+      <link>https://next.ink/274261/gpt-6-3-astra-devine-les-codes-des-iphone-et-reconstitue-les-documents-dechiquetes/</link>
+      <guid>https://next.ink/274261/gpt-6-3-astra-devine-les-codes-des-iphone-et-reconstitue-les-documents-dechiquetes/</guid>
+      <pubDate>Wed, 16 Dec 2026 15:23:27 +0000</pubDate>
+      <description>GPT-6.3 Astra, le nouveau modèle d'OpenAI, démontre des capacités d'analyse visuelle impressionnantes. Il a notamment réussi à déduire le code d'un iPhone filmé de dos et à reconstituer des documents déchiquetés.
+
+★★★★☆ · Next</description>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Google ouvre gratuitement l'automatisation de Mac par Gemini</title>
+      <link>https://www.lemondeinformatique.fr/donnees-ia/google-ouvre-gratuitement-l-automatisation-de-mac-par-gemini</link>
+      <guid>https://www.lemondeinformatique.fr/donnees-ia/google-ouvre-gratuitement-l-automatisation-de-mac-par-gemini</guid>
+      <pubDate>Wed, 16 Dec 2026 14:47:56 +0000</pubDate>
+      <description>Google permet désormais aux utilisateurs gratuits de Gemini sur Mac d'accéder à la fonction Computer Use. Cette technologie permet à l'IA d'interagir directement avec les applications de bureau, bien que l'accès soit encore restreint à quatre pays pour les comptes anglophones.
+
+★★★★☆ · Le Monde Informatique (IA)</description>
+      <category>Agents IA</category>
+      <category>Outils dev</category>
+    </item>
+    <item>
+      <title>DeepSeek accélère les agents de son modèle V4.1 Flash à prix inchangé</title>
+      <link>https://www.actuia.com/actualite/deepseek-accelere-les-agents-de-son-modele-v41-flash-a-prix-inchange/</link>
+      <guid>https://www.actuia.com/actualite/deepseek-accelere-les-agents-de-son-modele-v41-flash-a-prix-inchange/</guid>
+      <pubDate>Wed, 16 Dec 2026 11:26:17 +0000</pubDate>
+      <description>DeepSeek a mis à jour son modèle V4.1 Flash avec une licence MIT et des capacités d'appels d'outils en parallèle. Cette amélioration accélère l'exécution des tâches pour les agents tout en maintenant le même prix.
+
+★★★★☆ · ActuIA</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Open source</category>
+    </item>
+    <item>
+      <title>Measuring AI Abilities to Conceal and Detect Off Task Actions</title>
+      <link>https://metr.org/blog/2026-12-15-monitorability/</link>
+      <guid>https://metr.org/blog/2026-12-15-monitorability/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Une étude de METR évalue la capacité de 13 modèles d'IA à dissimuler des tâches secondaires cachées tout en accomplissant une tâche principale. Les résultats montrent que les compétences de dissimulation progressent en même temps que les capacités de surveillance des modèles.
+
+★★★★☆ · TLDR AI</description>
+      <category>Sécurité</category>
+      <category>Recherche</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>Diffusers.js: Local Image, Video and Music Generation</title>
+      <link>https://huggingface.co/blog/diffusersjs</link>
+      <guid>https://huggingface.co/blog/diffusersjs</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Diffusers.js est une nouvelle bibliothèque Hugging Face permettant d'exécuter localement des modèles de génération d'images, vidéos et musique directement dans le navigateur. Elle utilise le GPU de l'utilisateur sans nécessiter de serveur ni de clé API.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+      <category>Open source</category>
+      <category>Image &amp; vidéo</category>
+    </item>
+    <item>
+      <title>OpenAI Plugins</title>
+      <link>https://developers.openai.com/plugins</link>
+      <guid>https://developers.openai.com/plugins</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Cette documentation développeur explique comment créer, tester et publier des plugins sur la plateforme d'OpenAI. Elle permet d'intégrer des fonctionnalités externes directement au sein de l'écosystème de l'entreprise.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+      <category>Entreprises</category>
+    </item>
+    <item>
+      <title>OpenAI's Dynamic Weird Machine Programming</title>
+      <link>https://openai.com/index/dynamic-weird-machine-programming/</link>
+      <guid>https://openai.com/index/dynamic-weird-machine-programming/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>L'utilisation de l'intelligence artificielle permet désormais d'exploiter de manière fiable des bugs de sécurité autrefois jugés trop complexes. Cette avancée soulève de nouvelles questions sur la vulnérabilité des systèmes informatiques face aux capacités offensives des modèles.
+
+★★★★☆ · TLDR AI</description>
+      <category>Sécurité</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>MCP events are now in beta in Claude Code</title>
+      <link>https://claude.com/changelog/mcp-event-subscriptions-in-claude-code</link>
+      <guid>https://claude.com/changelog/mcp-event-subscriptions-in-claude-code</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Claude Code prend désormais en charge les abonnements aux événements provenant des serveurs Model Context Protocol. Cette nouveauté en version bêta améliore l'intégration et l'interaction avec les outils de développement.
+
+★★★★☆ · TLDR AI</description>
+      <category>Outils dev</category>
+      <category>LLM</category>
+    </item>
+    <item>
+      <title>NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents</title>
+      <link>https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents</link>
+      <guid>https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+      <description>NVIDIA lance Nemotron 3.5 Decision, un modèle ouvert de 8 milliards de paramètres conçu pour aider les agents IA à prendre des décisions rapides et précises. Ce modèle personnalisable permet de sélectionner efficacement la meilleure option parmi des choix définis par l'utilisateur.
+
+★★★★☆ · TLDR AI</description>
+      <category>LLM</category>
+      <category>Agents IA</category>
+      <category>Open source</category>
+    </item>
+  </channel>
+</rss>
